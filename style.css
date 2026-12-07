@@ -1,4 +1,8 @@
 /* The Umbral: site (GitHub Pages). Dark rift palette, serif italic display like the bot's images. */
+/* Fonts served from this site (SIL Open Font License, see fonts/), so opening the site sends nothing to a third party. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-italic-latin.woff2") format("woff2"); }
 :root {
   --bg: #0a0713;
   --panel: #130d20;
