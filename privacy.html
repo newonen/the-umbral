@@ -6,12 +6,11 @@
 <title>Privacy Policy · The Umbral</title>
 <meta name="description" content="Privacy Policy for The Umbral, a free anime card game bot for Discord.">
 <link rel="icon" href="img/umbra.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;600;700&display=swap">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/umbra.webp" alt="">The Umbral</a>
@@ -25,31 +24,34 @@
   </div>
 </header>
 
-<main class="wrap doc">
+<main id="main" class="wrap doc">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective 6 November 2026</p>
+  <p class="meta">Effective 7 December 2026</p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> The bot stores your Discord user ID, the server you play in and your game progress. It reads messages only to spot commands that start with a comma, and it does not keep them. We do not sell or share your data, we show no ads, and you can ask us to delete everything.</p>
+    <p><strong>The short version.</strong> The bot stores your Discord user ID and your game progress. It reads messages only to spot commands that start with a comma, and it does not keep them. We do not sell or share your data, we show no ads, and you can delete your data yourself with <code>/privacy</code> in Discord.</p>
   </div>
 
   <h2>1. Who is responsible</h2>
-  <p>The Umbral is run by its developer as a free, non-commercial fan project. For anything about your data, contact us through the <a href="https://discord.gg/sQDGqMUbPa">support server</a> or the <code>/feedback</code> command in Discord.</p>
+  <p>The Umbral is a free, non-commercial fan project run by its developer, OneN, an individual based in Portugal. OneN is the controller of the data described here. Contact: <a href="mailto:theumbralbot@gmail.com">theumbralbot@gmail.com</a>, the <a href="https://discord.gg/sQDGqMUbPa">support server</a> or the <code>/feedback</code> command in Discord.</p>
 
   <h2>2. What the bot stores</h2>
   <div class="tablebox">
     <table>
       <thead><tr><th>Data</th><th>Examples</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Discord IDs</td><td>Your user ID and the ID of each server and channel where you play</td><td>To know whose progress is whose, per server, and where to post game messages</td></tr>
-        <tr><td>Game progress</td><td>Registration date, Gold, level, stamina, cards, teams, Hunt and dungeon progress, raids, badges, skins, daily claims</td><td>This is the game itself</td></tr>
-        <tr><td>Interactions with other players</td><td>Trades, market listings and offers, gifts, clan membership and roles, raid parties, giveaway entries</td><td>To run those features and keep them fair</td></tr>
+        <tr><td>Discord IDs</td><td>Your user ID, and the ID of each server and channel where the bot posts game messages</td><td>To know whose progress is whose and where to post</td></tr>
+        <tr><td>Game progress</td><td>Registration date, Gold, level, stamina, cards, teams, Hunt, Tower and dungeon progress, raids, badges, skins, daily claims</td><td>This is the game itself</td></tr>
+        <tr><td>Interactions with other players</td><td>Trades, market listings, auctions and offers, gifts, clan membership and roles, raid parties, giveaway entries</td><td>To run those features and keep them fair</td></tr>
+        <tr><td>Votes on top.gg</td><td>When you voted for the bot on top.gg, your vote streak and whether we sent you the reminder</td><td>To give vote rewards and send one reminder when you can vote again</td></tr>
+        <tr><td>Refer a Friend</td><td>Your referral code and who invited whom</td><td>To pay referral rewards and stop alt accounts from abusing them</td></tr>
         <tr><td>Text you write in the game</td><td>Clan names, tags and ads, suggestions, bug reports and their votes, appeals</td><td>To show them where you posted them and to handle reports</td></tr>
-        <tr><td>Battle and activity records</td><td>Battle replays, a history of game actions (for example a trade or a summon)</td><td>To show replays, fix bugs and investigate cheating</td></tr>
+        <tr><td>Battle and activity records</td><td>Your last 10 battle replays, a history of game actions (for example a trade or a summon)</td><td>To show replays, fix bugs and investigate cheating</td></tr>
         <tr><td>Moderation records</td><td>Strikes, blocks and appeals</td><td>To enforce the <a href="terms.html">Terms of Service</a></td></tr>
       </tbody>
     </table>
   </div>
+  <p>Please do not put personal information (your real name, address, phone number) in suggestions, bug reports, appeals or clan ads.</p>
 
   <h2>3. What the bot does not store</h2>
   <ul>
@@ -59,28 +61,38 @@
     <li>No payment information, because there is nothing to pay for.</li>
   </ul>
 
-  <h2>4. How we use it</h2>
-  <p>We use this data only to run the game: to save your progress, run features with other players, post game updates, answer reports, fix bugs and stop cheating. We do not use it for advertising, we do not build profiles of you, and we do not sell, rent or share it with anyone, except when the law requires it.</p>
-  <p>If you are in the European Union or the United Kingdom, we process this data because it is needed to provide the game you asked to play, and for our legitimate interest in keeping it working and fair.</p>
+  <h2>4. How we use it, and on what legal basis</h2>
+  <p>We use this data only to run the game: to save your progress, run features with other players, give rewards, post game updates, answer reports, fix bugs and stop cheating. We do not use it for advertising, we do not build profiles of you, and we do not sell, rent or share it with anyone, except when the law requires it.</p>
+  <ul>
+    <li><strong>To provide the game you asked to play</strong>: GDPR Article 6(1)(b); in Brazil, LGPD Article 7, V.</li>
+    <li><strong>To keep the game working, fair and safe</strong> (activity and moderation records, anti-cheat, backups): our legitimate interests, GDPR Article 6(1)(f); in Brazil, LGPD Article 7, IX.</li>
+  </ul>
 
-  <h2>5. Where it is kept</h2>
-  <p>The bot and its database run on a private server rented from OVHcloud. Only the developer has access to it. Discord also processes the messages and interactions you send to the bot, under <a href="https://discord.com/privacy">Discord's Privacy Policy</a>.</p>
-  <p>This website is hosted on GitHub Pages and loads fonts from Google Fonts, so GitHub and Google may receive your IP address when you open it. The website has no cookies, analytics or trackers of its own.</p>
+  <h2>5. Where it is kept and who else sees it</h2>
+  <p>The bot and its database run on a private server rented from OVHcloud in France, in the European Union. Only the developer has access to it. If you play from outside the EU, for example from Brazil, your data is sent to and stored in the EU.</p>
+  <p>Other services handle part of the data under their own policies: Discord processes the messages and interactions you send to the bot (<a href="https://discord.com/privacy">Discord's Privacy Policy</a>), and top.gg tells the bot which Discord IDs voted for it. We send top.gg and other bot lists only the number of servers and players, never who they are.</p>
+  <p>This website is hosted on GitHub Pages, which receives your IP address when you open it (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>). The website has no cookies, analytics, trackers or third-party fonts.</p>
 
   <h2>6. How long we keep it</h2>
-  <p>Game data is kept for as long as the game runs, so your progress is still there when you come back. When you ask us to delete your data, we delete it within 30 days. Moderation records about cheating or abuse may be kept longer when we need them to keep a block in place. If the game shuts down, we delete the database.</p>
-
-  <h2>7. Your choices and rights</h2>
   <ul>
-    <li><strong>See your data.</strong> Most of it is visible in the game (<code>/profile</code>, <code>/inventory</code>, <code>/balance</code>). For a full copy, ask us.</li>
-    <li><strong>Delete your data.</strong> Ask us in the support server or by email and we will remove your account and progress. This cannot be undone.</li>
-    <li><strong>Correct or object.</strong> Tell us if something is wrong or if you object to how we use your data.</li>
-    <li>If you are in the EU or UK, you can also complain to your data protection authority.</li>
+    <li><strong>Game data</strong> is kept while you have an account, so your progress is still there when you come back.</li>
+    <li><strong>Battle replays</strong>: only your last 10.</li>
+    <li><strong>Backups</strong> of the database are made every day and before each update, and older copies are replaced by newer ones. Data you delete can stay in a backup for up to 30 days.</li>
+    <li><strong>Moderation records</strong> (strikes and appeals) and the activity history of trades and other game actions are kept after you delete your account when we need them to investigate cheating or keep a block in place.</li>
+    <li>If the game shuts down, we delete the database and its backups.</li>
   </ul>
-  <p>We may ask you to confirm the request from the Discord account it is about, so nobody else can delete your progress.</p>
+
+  <h2>7. Your rights</h2>
+  <ul>
+    <li><strong>Delete your data.</strong> Use <code>/privacy</code> in Discord and press <strong>Delete my data</strong>. Your account, cards, Gold, teams, votes, referrals and clan place are removed at once, everywhere. This cannot be undone. You can also ask us by email.</li>
+    <li><strong>See or get a copy of your data.</strong> Most of it is visible in the game (<code>/profile</code>, <code>/inventory</code>, <code>/balance</code>). For a full copy, email us.</li>
+    <li><strong>Correct, restrict or object.</strong> Tell us if something is wrong or if you object to how we use your data.</li>
+    <li>We answer within one month. We may ask you to confirm the request from the Discord account it is about, so nobody else can delete your progress.</li>
+    <li>You can complain to a data protection authority: in Portugal, the <a href="https://www.cnpd.pt/">CNPD</a>; in another EU country, your own authority; in Brazil, the <a href="https://www.gov.br/anpd/">ANPD</a>.</li>
+  </ul>
 
   <h2>8. Children</h2>
-  <p>The bot is only for people who are old enough to use Discord in their country. We do not knowingly keep data about anyone younger. If you believe a child under that age is playing, contact us and we will delete their data.</p>
+  <p>The bot is only for people who are old enough to use Discord in their country, and never under 13. We do not knowingly keep data about anyone younger. If you believe a child under that age is playing, contact us and we will delete their data.</p>
 
   <h2>9. Changes</h2>
   <p>We may update this policy as the game changes. We will update the date at the top and announce significant changes in the game's update channel.</p>
