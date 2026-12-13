@@ -349,3 +349,11 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 .dc__day::before, .dc__day::after { content: ""; flex: 1; height: 1px; background: #3f4147; }
 .dc__input { margin: 8px 16px 16px; padding: 12px 16px; border-radius: 8px; background: #383a40; color: #b5bac1; }
 .wheel__el > span { position: relative; padding: 2px 6px; border-radius: 4px; background: #111111; }
+
+/* #why: how it started */
+.why-origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-6, 48px); margin-block: var(--s-6, 48px) var(--s-7, 56px); padding-top: var(--s-5, 32px); border-top: 1px solid rgba(255,255,255,.08); }
+.why-origin__k { margin: 0; color: var(--accent, #a08672); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.why-origin__text { display: grid; gap: var(--s-3, 16px); max-width: 68ch; }
+.why-origin__text p { margin: 0; color: #cfc9c3; font-size: 17px; line-height: 1.6; }
+.why-origin__text strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 767px) { .why-origin { grid-template-columns: 1fr; gap: var(--s-3, 16px); margin-block: var(--s-5, 32px); } }
