@@ -317,3 +317,12 @@ footer a:hover { color: var(--ink); }
   .sd-note { padding: 10px 16px; }
   #series-dialog { max-height: 92vh; border-radius: 16px; }
 }
+
+/* Language picker on the guide and legal pages */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.bar .lang select { appearance: none; -webkit-appearance: none; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font: 600 13px var(--body); padding: 8px 30px 8px 14px; min-height: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a99fc0' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.bar .lang select:hover { border-color: var(--accent-deep); }
+.bar .lang select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar .lang option { background: var(--panel); color: var(--ink); }
+.lang-note { color: var(--muted); font-size: 14px; border-left: 2px solid var(--line); padding-left: 12px; }

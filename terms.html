@@ -9,91 +9,100 @@
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body data-page="terms">
+<a class="skip" href="#main" data-i18n-html="c.skip">Skip to content</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/umbra.webp" alt="">The Umbral</a>
     <nav aria-label="Site">
-      <a href="./#play">The game</a>
-      <a href="guide.html">Guide</a>
-      <a href="./#contact">Free</a>
-      <a href="terms.html" aria-current="page">Terms</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="./#play" data-i18n-html="c.game">The game</a>
+      <a href="guide.html" data-i18n-html="c.guide">Guide</a>
+      <a href="./#roster" data-i18n-html="c.series">Series</a>
+      <a href="terms.html" aria-current="page" data-i18n-html="c.terms">Terms</a>
+      <a href="privacy.html" data-i18n-html="c.privacy">Privacy</a>
     </nav>
+    <label class="lang"><span class="sr-only" data-i18n="lang.label">Language</span>
+      <select data-lang-select>
+        <option value="en">EN</option><option value="pt">PT</option><option value="it">IT</option>
+        <option value="de">DE</option><option value="fr">FR</option><option value="ru">RU</option>
+      </select>
+    </label>
   </div>
 </header>
 
 <main id="main" class="wrap doc">
-  <h1>Terms of Service</h1>
-  <p class="meta">Effective 7 December 2026</p>
+  <h1 data-i18n-html="terms.7">Terms of Service</h1>
+  <p class="meta" data-i18n-html="terms.8">Effective 7 December 2026</p>
+  <p class="lang-note" data-i18n-html="legal.note" hidden>This translation is here to help you read. If it differs from the English version, the English version applies.</p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> The Umbral is a free game. Nothing in it is for sale and nothing in it is worth real money. Play fair, be decent to other players, and we may change or remove things to keep the game balanced. If you break the rules, we can restrict or remove your access.</p>
+    <p data-i18n-html="terms.9"><strong>The short version.</strong> The Umbral is a free game. Nothing in it is for sale and nothing in it is worth real money. Play fair, be decent to other players, and we may change or remove things to keep the game balanced. If you break the rules, we can restrict or remove your access.</p>
   </div>
 
-  <h2>1. Who we are and what this covers</h2>
-  <p>The Umbral ("the game", "the bot", "Umbra", "we") is a free fan-made card game that runs as a bot on Discord. It is run by its developer, OneN, an individual based in Portugal. These Terms apply whenever you use the bot, in any server, and whenever you use this website. By using the bot you agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the bot.</p>
+  <h2 data-i18n-html="terms.10">1. Who we are and what this covers</h2>
+  <p data-i18n-html="terms.11">The Umbral ("the game", "the bot", "Umbra", "we") is a free fan-made card game that runs as a bot on Discord. It is run by its developer, OneN, an individual based in Portugal. These Terms apply whenever you use the bot, in any server, and whenever you use this website. By using the bot you agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the bot.</p>
 
-  <h2>2. Who can play</h2>
-  <p>You must be allowed to use Discord under <a href="https://discord.com/terms">Discord's Terms of Service</a>, including its minimum age for your country. You must also follow <a href="https://discord.com/guidelines">Discord's Community Guidelines</a> while you play. Server owners who add the bot are responsible for their own server and its rules.</p>
+  <h2 data-i18n-html="terms.12">2. Who can play</h2>
+  <p data-i18n-html="terms.13">You must be allowed to use Discord under <a href="https://discord.com/terms">Discord's Terms of Service</a>, including its minimum age for your country. You must also follow <a href="https://discord.com/guidelines">Discord's Community Guidelines</a> while you play. Server owners who add the bot are responsible for their own server and its rules.</p>
 
-  <h2>3. The game is free</h2>
+  <h2 data-i18n-html="terms.14">3. The game is free</h2>
   <ul>
-    <li>There are no purchases in The Umbral: no paid packs, no premium currency, no subscriptions and no paid advantages.</li>
-    <li>We may accept voluntary donations in the future. Donations are optional, do not give any in-game item, reward, rank or advantage, and are used only to help pay for the tools that keep the game running, such as the server that hosts the bot and the AI tools used to build it and create its art.</li>
-    <li>A donation is a gift. It does not create a contract for any service, feature or result, and it is not refundable through the game.</li>
+    <li data-i18n-html="terms.15">There are no purchases in The Umbral: no paid packs, no premium currency, no subscriptions and no paid advantages.</li>
+    <li data-i18n-html="terms.16">We may accept voluntary donations in the future. Donations are optional, do not give any in-game item, reward, rank or advantage, and are used only to help pay for the tools that keep the game running, such as the server that hosts the bot and the AI tools used to build it and create its art.</li>
+    <li data-i18n-html="terms.17">A donation is a gift. It does not create a contract for any service, feature or result, and it is not refundable through the game.</li>
   </ul>
 
-  <h2>4. Game items have no real value</h2>
-  <p>Gold, cards, packs, XP Fragments, skins, badges, clan treasuries and every other item in the game are part of the game only. You do not own them, they have no monetary value, and they cannot be exchanged for money or anything outside the game. You may trade items with other players only through the game's own trade and market features.</p>
-  <p>Selling, buying or offering accounts, cards or any game item for real money, gift cards, Discord Nitro, items from other games or any other outside reward is not allowed.</p>
+  <h2 data-i18n-html="terms.18">4. Game items have no real value</h2>
+  <p data-i18n-html="terms.19">Gold, cards, packs, XP Fragments, skins, badges, clan treasuries and every other item in the game are part of the game only. You do not own them, they have no monetary value, and they cannot be exchanged for money or anything outside the game. You may trade items with other players only through the game's own trade and market features.</p>
+  <p data-i18n-html="terms.20">Selling, buying or offering accounts, cards or any game item for real money, gift cards, Discord Nitro, items from other games or any other outside reward is not allowed.</p>
 
-  <h2>5. Fair play</h2>
-  <p>To keep the game fair for everyone, you agree not to:</p>
+  <h2 data-i18n-html="terms.21">5. Fair play</h2>
+  <p data-i18n-html="terms.22">To keep the game fair for everyone, you agree not to:</p>
   <ul>
-    <li>use scripts, macros, self-bots or any automation to play;</li>
-    <li>use more than one account to gain an advantage, including passing items or rewards between your own accounts;</li>
-    <li>exploit bugs on purpose. If you find one, report it in the feedback channel or the support server;</li>
-    <li>attempt to break, overload, reverse-engineer or gain unauthorized access to the bot or its server;</li>
-    <li>harass, threaten or scam other players, including in trades, raids and clans;</li>
-    <li>use the bot's features (clan ads, feedback, names) to post hateful, sexual, illegal or spam content.</li>
+    <li data-i18n-html="terms.23">use scripts, macros, self-bots or any automation to play;</li>
+    <li data-i18n-html="terms.24">use more than one account to gain an advantage, including passing items or rewards between your own accounts;</li>
+    <li data-i18n-html="terms.25">exploit bugs on purpose. If you find one, report it in the feedback channel or the support server;</li>
+    <li data-i18n-html="terms.26">attempt to break, overload, reverse-engineer or gain unauthorized access to the bot or its server;</li>
+    <li data-i18n-html="terms.27">harass, threaten or scam other players, including in trades, raids and clans;</li>
+    <li data-i18n-html="terms.28">use the bot's features (clan ads, feedback, names) to post hateful, sexual, illegal or spam content.</li>
   </ul>
 
-  <h2>6. Moderation</h2>
-  <p>We can warn players, issue strikes, remove items gained through cheating or bugs, reset progress, and temporarily or permanently block an account from the game. We decide based on what we can see in the game's records. If you think a decision was wrong, you can appeal with the <code>/appeal</code> command or in the support server.</p>
+  <h2 data-i18n-html="terms.29">6. Moderation</h2>
+  <p data-i18n-html="terms.30">We can warn players, issue strikes, remove items gained through cheating or bugs, reset progress, and temporarily or permanently block an account from the game. We decide based on what we can see in the game's records. If you think a decision was wrong, you can appeal with the <code>/appeal</code> command or in the support server.</p>
 
-  <h2>7. The game will change</h2>
-  <p>The Umbral is a game in active development. We may change, rebalance, add or remove characters, cards, rates, rewards, features and events at any time, and we may adjust or reset game data when it is needed to fix a problem or keep the game fair. Changes are announced in the game's update channel when they affect players.</p>
+  <h2 data-i18n-html="terms.31">7. The game will change</h2>
+  <p data-i18n-html="terms.32">The Umbral is a game in active development. We may change, rebalance, add or remove characters, cards, rates, rewards, features and events at any time, and we may adjust or reset game data when it is needed to fix a problem or keep the game fair. Changes are announced in the game's update channel when they affect players.</p>
 
-  <h2>8. Availability</h2>
-  <p>The bot is provided as it is, without guarantees. It can go offline, lose data, or stop running, and we may end the game at any time. We are not responsible for any loss of progress, items or time, or for any damage caused by using the bot, to the extent the law allows.</p>
+  <h2 data-i18n-html="terms.33">8. Availability</h2>
+  <p data-i18n-html="terms.34">The bot is provided as it is, without guarantees. It can go offline, lose data, or stop running, and we may end the game at any time. We are not responsible for any loss of progress, items or time, or for any damage caused by using the bot, to the extent the law allows.</p>
 
-  <h2>9. Characters and artwork</h2>
-  <p>The Umbral is a non-commercial fan project. The characters and series featured in the game belong to their respective creators, publishers and studios, and The Umbral is not affiliated with or endorsed by them or by Discord. If you are a rights holder and want content removed, email <a href="mailto:theumbralbot@gmail.com">theumbralbot@gmail.com</a> and we will act on it promptly.</p>
+  <h2 data-i18n-html="terms.35">9. Characters and artwork</h2>
+  <p data-i18n-html="terms.36">The Umbral is a non-commercial fan project. The characters and series featured in the game belong to their respective creators, publishers and studios, and The Umbral is not affiliated with or endorsed by them or by Discord. If you are a rights holder and want content removed, email <a href="mailto:theumbralbot@gmail.com">theumbralbot@gmail.com</a> and we will act on it promptly.</p>
 
-  <h2>10. Ending your use</h2>
-  <p>You can stop playing at any time and delete your data with <code>/privacy</code>, as described in the <a href="privacy.html">Privacy Policy</a>. We can stop providing the bot to you if you break these Terms.</p>
+  <h2 data-i18n-html="terms.37">10. Ending your use</h2>
+  <p data-i18n-html="terms.38">You can stop playing at any time and delete your data with <code>/privacy</code>, as described in the <a href="privacy.html">Privacy Policy</a>. We can stop providing the bot to you if you break these Terms.</p>
 
-  <h2>11. Law</h2>
-  <p>These Terms are governed by the law of Portugal. If you live in the European Union or another country whose consumer law protects you, you keep those protections and can use the courts where you live.</p>
+  <h2 data-i18n-html="terms.39">11. Law</h2>
+  <p data-i18n-html="terms.40">These Terms are governed by the law of Portugal. If you live in the European Union or another country whose consumer law protects you, you keep those protections and can use the courts where you live.</p>
 
-  <h2>12. Changes to these Terms</h2>
-  <p>We may update these Terms. When we make a significant change, we will update the date at the top and announce it in the game's update channel. If you keep using the bot after a change, you accept the updated Terms.</p>
+  <h2 data-i18n-html="terms.41">12. Changes to these Terms</h2>
+  <p data-i18n-html="terms.42">We may update these Terms. When we make a significant change, we will update the date at the top and announce it in the game's update channel. If you keep using the bot after a change, you accept the updated Terms.</p>
 
-  <h2>13. Contact</h2>
-  <p>Questions about these Terms: <a href="mailto:theumbralbot@gmail.com">theumbralbot@gmail.com</a>, the <a href="https://discord.gg/sQDGqMUbPa">support server</a> or the <code>/feedback</code> command in Discord.</p>
+  <h2 data-i18n-html="terms.43">13. Contact</h2>
+  <p data-i18n-html="terms.44">Questions about these Terms: <a href="mailto:theumbralbot@gmail.com">theumbralbot@gmail.com</a>, the <a href="https://discord.gg/sQDGqMUbPa">support server</a> or the <code>/feedback</code> command in Discord.</p>
 </main>
 
 <footer>
   <div class="wrap">
     <nav aria-label="Legal">
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="https://discord.gg/sQDGqMUbPa">Support server</a>
+      <a href="terms.html" data-i18n-html="c.tos">Terms of Service</a>
+      <a href="privacy.html" data-i18n-html="c.pp">Privacy Policy</a>
+      <a href="https://discord.gg/sQDGqMUbPa" data-i18n-html="c.support">Support server</a>
     </nav>
-    <p>The Umbral is a free fan project. It is not affiliated with, endorsed by or sponsored by Discord or by the creators, publishers or studios of the series it features. All characters belong to their respective owners.</p>
+    <p data-i18n-html="c.foot">The Umbral is a free fan project. It is not affiliated with, endorsed by or sponsored by Discord or by the creators, publishers or studios of the series it features. All characters belong to their respective owners.</p>
   </div>
 </footer>
+<script src="i18n-pages.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>
