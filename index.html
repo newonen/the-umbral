@@ -15,9 +15,8 @@
 <!-- <link rel="canonical" href="https://[the game's domain]/"> -->
 <meta name="site-kind" content="gaming">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/funnel-display-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-sans-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -355,6 +354,51 @@
       </div>
     </div>
   </section>
+
+  <!-- Why it exists: focus, what is live, what is next, what sets it apart (sources: bot v0.79.4 code, roadmap 15/11, HANDOFF) -->
+  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="why-h"><span data-i18n="why.h">One game for the whole server, free for everyone.</span> <span class="muted" data-i18n="why.m">Nobody can buy their way to the top.</span></h2>
+      </div>
+      <div class="news why">
+        <article class="news-card">
+          <p class="news-card__meta mono"><span data-i18n="why.now.k">Live today</span><span>v0.79.4</span></p>
+          <h3 data-i18n="why.now.h">What the bot has</h3>
+          <ul class="news-card__items">
+            <li data-i18n-html="why.now.1"><strong>205 heroes</strong> from 20 series, R to LR, Ascension up to D5.</li>
+            <li data-i18n-html="why.now.2"><strong>Hunt, Raids, Dungeons</strong> and seasonal event towers.</li>
+            <li data-i18n-html="why.now.3"><strong>Ranked Arena</strong> with evened stats, bans and a bench card.</li>
+            <li data-i18n-html="why.now.4"><strong>Clans</strong> across servers, trades, the Market and the Auction House.</li>
+            <li data-i18n-html="why.now.5"><strong>One account</strong> that follows you to every server.</li>
+          </ul>
+        </article>
+        <article class="news-card">
+          <p class="news-card__meta mono"><span data-i18n="why.next.k">On the road map</span></p>
+          <h3 data-i18n="why.next.h">What comes next</h3>
+          <ul class="news-card__items">
+            <li data-i18n-html="why.next.1"><strong>New series</strong>, and players vote on which ones come next.</li>
+            <li data-i18n-html="why.next.2"><strong>New heroes</strong> for the series already in the game.</li>
+            <li data-i18n-html="why.next.3"><strong>Card XP in the Hunt</strong>, so the cards you fight with grow.</li>
+            <li data-i18n-html="why.next.4"><strong>Class pairs</strong> shown in your team and in the Codex.</li>
+            <li data-i18n-html="why.next.5"><strong>Original bosses</strong> from The Umbral's own world.</li>
+          </ul>
+        </article>
+        <article class="news-card">
+          <p class="news-card__meta mono"><span data-i18n="why.diff.k">Why it plays differently</span></p>
+          <h3 data-i18n="why.diff.h">What sets it apart</h3>
+          <ul class="news-card__items">
+            <li data-i18n-html="why.diff.1"><strong>Free for real:</strong> nothing is for sale, and the Terms say so.</li>
+            <li data-i18n-html="why.diff.2"><strong>Every card has a job</strong> in a mode, not only a slot in a binder.</li>
+            <li data-i18n-html="why.diff.3"><strong>Skill decides the Arena:</strong> stats are evened out, picks and bans win.</li>
+            <li data-i18n-html="why.diff.4"><strong>Played together</strong>, in the chat, with raids and clans.</li>
+            <li data-i18n-html="why.diff.5"><strong>Umbra</strong> hosts every pull, win and loss, and has an opinion on all of them.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
