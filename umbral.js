@@ -158,14 +158,14 @@ function initWheel() {
     arrows.append(p);
   });
   const name = (el) => t(`e.${el}`);
-  const say = (el) => (beats[el]
+  const say = (el) => (el === 'neutral' ? t('js.neutral', { a: name(el) }) : beats[el]
     ? t('js.beats', { a: name(el), b: name(beats[el]) })
     : t('js.outsider', { a: name(el), b: name(el === 'rift' ? 'aether' : 'rift') }));
   read.textContent = say('water');
   const btns = [...root.querySelectorAll('[data-el]')];
   const focus = (el) => {
     root.classList.add('is-focus');
-    const other = el === 'rift' ? 'aether' : el === 'aether' ? 'rift' : beats[el];
+    const other = el === 'neutral' ? null : el === 'rift' ? 'aether' : el === 'aether' ? 'rift' : beats[el];
     btns.forEach((b) => { b.classList.toggle('is-on', b.dataset.el === el); b.classList.toggle('is-target', b.dataset.el === other); });
     arrows.querySelectorAll('.arr').forEach((p) => p.classList.toggle('is-on', p.dataset.from === el));
     read.textContent = say(el);

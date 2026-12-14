@@ -38,7 +38,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=6">
+<link rel="stylesheet" href="umbral.css?v=7b">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -353,12 +353,13 @@
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="elements-h"><span data-i18n="el.h">Seven elements tilt every card battle.</span> <span class="muted" data-i18n="el.m">Point at one to see what it beats.</span></h2>
+          <h2 id="elements-h"><span data-i18n="el.h">Eight elements tilt every card battle.</span> <span class="muted" data-i18n="el.m">Point at one to see what it beats.</span></h2>
         </div>
         <ul class="rows el-rows">
           <li><span class="rows__name" data-i18n="el.adv">Advantage</span><span class="rows__value">×1.25</span><p data-i18n="el.adv.p">Each natural element beats the next one round the wheel.</p></li>
           <li><span class="rows__name" data-i18n="el.dis">Disadvantage</span><span class="rows__value">×0.8</span><p data-i18n="el.dis.p">Hit the element that beats you and you lose a fifth.</p></li>
           <li><span class="rows__name" data-i18n="el.clash">Rift against Aether</span><span class="rows__value">×1.35</span><p data-i18n="el.clash.p">The two outsiders clash hard with each other, both ways.</p></li>
+          <li><span class="rows__name" data-i18n="el.neutral">Neutral</span><span class="rows__value">×1</span><p data-i18n="el.neutral.p">Even against everything. Each round it takes the most common natural element on the field.</p></li>
         </ul>
         <p class="wheel__read" aria-live="polite" data-wheel-read>Water beats Fire: ×1.25.</p>
       </div>
@@ -376,6 +377,7 @@
           <div class="wheel__core">
             <button type="button" class="wheel__el wheel__el--core" data-el="rift"><img src="img/el/rift.webp" width="56" height="56" alt=""><span data-i18n="e.rift">Rift</span></button>
             <button type="button" class="wheel__el wheel__el--core" data-el="aether"><img src="img/el/aether.webp" width="56" height="56" alt=""><span data-i18n="e.aether">Aether</span></button>
+            <button type="button" class="wheel__el wheel__el--core" data-el="neutral"><img src="img/el/neutral.webp" width="56" height="56" alt=""><span data-i18n="e.neutral">Neutral</span></button>
           </div>
         </div>
       </div>
@@ -540,10 +542,10 @@
 </nav>
 
 <script src="roster-data.js"></script>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js?v=6"></script>
+<script type="module" src="umbral.js?v=7"></script>
 </body>
 </html>
