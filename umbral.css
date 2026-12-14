@@ -351,9 +351,24 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 .wheel__el > span { position: relative; padding: 2px 6px; border-radius: 4px; background: #111111; }
 
 /* #why: how it started */
-.why-origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-6, 48px); margin-block: var(--s-6, 48px) var(--s-7, 56px); padding-top: var(--s-5, 32px); border-top: 1px solid rgba(255,255,255,.08); }
+.why-origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-6, 48px); margin-top: var(--s-6, 48px); padding-top: var(--s-5, 32px); border-top: 1px solid rgba(255,255,255,.08); }
 .why-origin__k { margin: 0; color: var(--accent, #a08672); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 .why-origin__text { display: grid; gap: var(--s-3, 16px); max-width: 68ch; }
 .why-origin__text p { margin: 0; color: #cfc9c3; font-size: 17px; line-height: 1.6; }
 .why-origin__text strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 767px) { .why-origin { grid-template-columns: 1fr; gap: var(--s-3, 16px); margin-block: var(--s-5, 32px); } }
+
+/* short desktop screens (a 1366x768 laptop, a browser with its bars): a section keeps at least its
+   screens but grows when its content is taller, as the kit already does from 640 to 1279, so nothing
+   lies over the next section. The hero does the same, as the kit does on a phone. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column;
+  }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+@media (min-width: 640px) {
+  main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+  main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
+}
