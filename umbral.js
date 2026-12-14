@@ -96,19 +96,26 @@ function initClasses() {
   const root = document.querySelector('[data-classes]');
   const read = document.querySelector('[data-pair-read]');
   if (!root || !read) return;
+  const fx = document.querySelector('[data-pair-fx]');
+  const label = document.querySelector('[data-pair-label]');
+  const note = document.querySelector('[data-pair-note]');
+  if (label) label.textContent = t('pairfx.lbl');
+  if (note) note.textContent = t('pairfx.note');
+  const clearFx = () => { if (fx) fx.textContent = ''; };
   const cards = [...root.querySelectorAll('[data-class]')];
   let picked = ['Tank', 'Support'];
 
   const render = () => {
     cards.forEach((c) => c.setAttribute('aria-pressed', String(picked.includes(c.dataset.class))));
-    if (picked.length < 2) { read.textContent = t('js.pick2'); return; }
+    if (picked.length < 2) { read.textContent = t('js.pick2'); clearFx(); return; }
     const [a, b] = picked;
     const p = pairOf(a, b);
-    if (!p) { read.textContent = t('js.same'); return; }
+    if (!p) { read.textContent = t('js.same'); clearFx(); return; }
     const [before, after] = t('js.pair', { a, b, p: '\u0000' }).split('\u0000');
     const strong = document.createElement('strong');
     strong.textContent = p;
     read.replaceChildren(before, strong, after || '');
+    if (fx) fx.textContent = t(`pairfx.${p}`);
   };
 
   cards.forEach((card) => card.addEventListener('click', () => {
@@ -207,3 +214,41 @@ initRoster();
 initClasses();
 initLadder();
 initWheel();
+
+/* v4: replay the hero pull on hover; fill the bento bars once they are on screen */
+(() => {
+  const pull = document.querySelector('[data-pull]');
+  if (pull) pull.addEventListener('mouseenter', () => {
+    pull.classList.add('is-replay');
+    void pull.offsetWidth;
+    pull.classList.remove('is-replay');
+  });
+  const tiles = document.querySelectorAll('.tile');
+  if (!tiles.length) return;
+  if (!('IntersectionObserver' in window)) { tiles.forEach((t) => t.classList.add('is-seen')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  tiles.forEach((t) => io.observe(t));
+})();
+
+/* v4: command palette filter, by command name or by the words of its description */
+(() => {
+  const input = document.querySelector('[data-cmd-filter]');
+  const list = document.querySelector('[data-cmd-list]');
+  const empty = document.querySelector('[data-cmd-empty]');
+  if (!input || !list) return;
+  const rows = [...list.querySelectorAll('.cmd')];
+  const apply = () => {
+    const q = input.value.trim().toLowerCase().replace(/^\//, '');
+    let shown = 0;
+    rows.forEach((r) => {
+      const hit = !q || r.dataset.cmd.includes(q) || r.textContent.toLowerCase().includes(q);
+      r.hidden = !hit;
+      r.classList.toggle('is-first', hit && q && shown === 0);
+      if (hit) shown += 1;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  input.addEventListener('input', apply);
+})();
