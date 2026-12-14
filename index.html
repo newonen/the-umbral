@@ -38,7 +38,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=4d">
+<link rel="stylesheet" href="umbral.css?v=5c">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -129,11 +129,13 @@
     <div class="hero-pull" aria-hidden="true" data-pull>
       <div class="dc dc--float">
         <div class="dc__bar"><span class="dc__hash">#</span><span>umbral</span></div>
-        <div class="dc__msg dc__msg--user"><span class="dc__av dc__av--user">P</span><div><p class="dc__name">Player <span class="dc__time">Today at 21:04</span></p><p class="dc__cmd"><span class="mono">/summon multi</span></p></div></div>
-        <div class="dc__msg"><img class="dc__av" src="img/umbra.webp" width="40" height="40" alt=""><div class="dc__body"><p class="dc__name">The Umbral <span class="dc__app">APP</span></p><p class="dc__text">Ten cards. Let's see if fate likes you.</p>
+        <div class="dc__msg dc__msg--user"><span class="dc__av dc__av--user">P</span><div><p class="dc__name">Player <span class="dc__time">Today at 21:04</span></p><p class="dc__cmd"><span class="mono">/summon</span></p></div></div>
+        <div class="dc__msg"><img class="dc__av" src="img/umbra.webp" width="40" height="40" alt=""><div class="dc__body"><p class="dc__name">The Umbral <span class="dc__app">APP</span></p><p class="dc__text">Five cards. Let's see if fate likes you.</p>
           <div class="pull">
             <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/akaza.webp" width="600" height="900" alt=""></div></div>
             <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/mahito.webp" width="600" height="900" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/albedo.webp" width="600" height="900" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/ainz_ooal_gown.webp" width="600" height="900" alt=""></div></div>
             <div class="pull__card pull__card--lr"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/card/gojo_lr_d0.webp" width="440" height="660" alt=""></div><span class="pull__tag mono">LR</span></div>
           </div>
         </div></div>
@@ -171,6 +173,35 @@
             </div>
           </div>
           <div class="dc__input" aria-hidden="true">Message #umbral-battles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDS: the bot's own slash commands and their descriptions (src/commands.js), filterable -->
+  <section class="section" id="commands" aria-labelledby="commands-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="commands-h"><span data-i18n="cmds.h">Everything starts with a slash.</span> <span class="muted" data-i18n="cmds.m">Type a word to find the command.</span></h2></div>
+      </div>
+      <div class="span-6 start-7">
+        <div class="palette">
+          <label class="palette__field"><span class="palette__slash mono" aria-hidden="true">/</span><span class="sr-only" data-i18n="cmds.label">Search commands</span><input type="search" data-cmd-filter autocomplete="off" spellcheck="false" placeholder="hunt, raid, arena…" data-i18n-placeholder="cmds.ph"></label>
+          <ul class="palette__list" data-cmd-list>
+          <li class="cmd" data-cmd="start"><span class="cmd__name mono">/start</span><span class="cmd__desc" data-i18n="cmd.start">New here? Meet Umbra and open your free Welcome Pack.</span></li>
+          <li class="cmd" data-cmd="hunt"><span class="cmd__name mono">/hunt</span><span class="cmd__desc" data-i18n="cmd.hunt">Floor-based Hunt: areas with 18 floors each.</span></li>
+          <li class="cmd" data-cmd="summon"><span class="cmd__name mono">/summon</span><span class="cmd__desc" data-i18n="cmd.summon">Five cards a pull, with a small chance of a Lucky extra UR or better.</span></li>
+          <li class="cmd" data-cmd="team"><span class="cmd__name mono">/team</span><span class="cmd__desc" data-i18n="cmd.team">Set your five-card Arena team, which is also your defense.</span></li>
+          <li class="cmd" data-cmd="raid"><span class="cmd__name mono">/raid</span><span class="cmd__desc" data-i18n="cmd.raid">Shared-HP bosses for up to four players.</span></li>
+          <li class="cmd" data-cmd="arena"><span class="cmd__name mono">/arena</span><span class="cmd__desc" data-i18n="cmd.arena">Ranked Arena: bans, rating, seasons and the Arena Shop.</span></li>
+          <li class="cmd" data-cmd="dungeon"><span class="cmd__name mono">/dungeon</span><span class="cmd__desc" data-i18n="cmd.dungeon">Event Dungeons: climb the floors for cosmetics and rare skins.</span></li>
+          <li class="cmd" data-cmd="codex"><span class="cmd__name mono">/codex</span><span class="cmd__desc" data-i18n="cmd.codex">Every character, their cards, class, skills and full art.</span></li>
+          <li class="cmd" data-cmd="market"><span class="cmd__name mono">/market</span><span class="cmd__desc" data-i18n="cmd.market">The Global Market: buy and sell cards with other players.</span></li>
+          <li class="cmd" data-cmd="clan"><span class="cmd__name mono">/clan</span><span class="cmd__desc" data-i18n="cmd.clan">Player clans across servers.</span></li>
+          <li class="cmd" data-cmd="vote"><span class="cmd__name mono">/vote</span><span class="cmd__desc" data-i18n="cmd.vote">Vote on top.gg every 12 hours for a free multi, a Lucky Bag and Gold.</span></li>
+          <li class="cmd" data-cmd="shop"><span class="cmd__name mono">/shop</span><span class="cmd__desc" data-i18n="cmd.shop">Every pack in one place, plus the Series of the Day.</span></li>
+          </ul>
+          <p class="palette__empty" data-cmd-empty hidden data-i18n="cmds.none">No command matches that word.</p>
         </div>
       </div>
     </div>
@@ -284,6 +315,33 @@
   </section>
 
   <!-- ELEMENTS: the affinity wheel drawn from config/elements.json -->
+  <!-- PATH: the 18 Hunt areas in order, each ending on its series' boss (bot config/hunt.json) -->
+  <section class="section" id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="path-h"><span data-i18n="path.h">18 areas, 324 floors.</span> <span class="muted" data-i18n="path.m">Every area ends on its series' strongest hero.</span></h2></div>
+      <ol class="path">
+          <li class="path__node"><img src="img/heroes/jjk/ryomen_sukuna.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">1–18</p><p class="path__area">Cursed Shibuya</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Ryomen Sukuna</p></div></li>
+          <li class="path__node"><img src="img/heroes/tensura/veldora_tempest.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">19–36</p><p class="path__area">Jura Forest</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Veldora Tempest</p></div></li>
+          <li class="path__node"><img src="img/heroes/eminence/cid_kagenou_shadow.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">37–54</p><p class="path__area">Shadow Sanctuary</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Cid Kagenou / Shadow</p></div></li>
+          <li class="path__node"><img src="img/heroes/naruto/sasuke_uchiha.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">55–72</p><p class="path__area">Valley of the End</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Sasuke Uchiha</p></div></li>
+          <li class="path__node"><img src="img/heroes/dragon_ball/son_goku.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">73–90</p><p class="path__area">Desert of Warriors</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Son Goku</p></div></li>
+          <li class="path__node"><img src="img/heroes/bleach/yhwach.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">91–108</p><p class="path__area">Hueco Mundo</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Yhwach</p></div></li>
+          <li class="path__node"><img src="img/heroes/one_piece/monkey_d_luffy.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">109–126</p><p class="path__area">New World Seas</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Monkey D. Luffy</p></div></li>
+          <li class="path__node"><img src="img/heroes/demon_slayer/muzan_kibutsuji.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">127–144</p><p class="path__area">Spider Web Mountain</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Muzan Kibutsuji</p></div></li>
+          <li class="path__node"><img src="img/heroes/hunter_x_hunter/gon_freecss.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">145–162</p><p class="path__area">Chimera Territory</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Gon Freecss</p></div></li>
+          <li class="path__node"><img src="img/heroes/fma/brotherhood_edward_elric.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">163–180</p><p class="path__area">Central Laboratory</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Edward Elric</p></div></li>
+          <li class="path__node"><img src="img/heroes/black_clover/asta.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">181–198</p><p class="path__area">Mana Dungeon</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Asta</p></div></li>
+          <li class="path__node"><img src="img/heroes/solo_leveling/sung_jinwoo.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">199–216</p><p class="path__area">Red Gate</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Sung Jinwoo</p></div></li>
+          <li class="path__node"><img src="img/heroes/fire_force/shinra_kusakabe.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">217–234</p><p class="path__area">Asakusa Inferno</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Shinra Kusakabe</p></div></li>
+          <li class="path__node"><img src="img/heroes/overlord/ainz_ooal_gown.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">235–252</p><p class="path__area">Great Tomb of Nazarick</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Ainz Ooal Gown</p></div></li>
+          <li class="path__node"><img src="img/heroes/one_punch_man/saitama.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">253–270</p><p class="path__area">Z-City Ruins</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Saitama</p></div></li>
+          <li class="path__node"><img src="img/heroes/sakamoto_days/taro_sakamoto.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">271–288</p><p class="path__area">Sakamoto Convenience Store</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Taro Sakamoto</p></div></li>
+          <li class="path__node"><img src="img/heroes/wistoria/will_serfort.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">289–306</p><p class="path__area">Regarden Magic Academy</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Will Serfort</p></div></li>
+          <li class="path__node"><img src="img/heroes/frieren/frieren.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">307–324</p><p class="path__area">Northern Plateau</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Frieren</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section" id="elements" aria-labelledby="elements-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
@@ -334,7 +392,7 @@
   <section class="section" id="summon" aria-labelledby="summon-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
-        <div class="section-head"><h2 id="summon-h"><span data-i18n="summon.h">Summon banners.</span> <span class="muted" data-i18n="summon.m">Ten cards a pull, paid in Gold you earn.</span></h2></div>
+        <div class="section-head"><h2 id="summon-h"><span data-i18n="summon.h">Summon banners.</span> <span class="muted" data-i18n="summon.m">Five cards a pull, paid in Gold you earn.</span></h2></div>
         <ul class="rows">
           <li><span class="rows__name">Daily Multi</span><span class="rows__value" data-i18n="b.daily.v">Free, once a day</span><p data-i18n="b.daily.p">70% R, 25% SR, 4.5% UR, 0.5% LR.</p></li>
           <li><span class="rows__name">Basic Multi</span><span class="rows__value">25,000 Gold</span><p data-i18n="b.basic.p">At least one SR. 60% R, 32% SR, 7% UR, 1% LR.</p></li>
@@ -475,10 +533,10 @@
 </nav>
 
 <script src="roster-data.js"></script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=5"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js?v=4"></script>
+<script type="module" src="umbral.js?v=5"></script>
 </body>
 </html>

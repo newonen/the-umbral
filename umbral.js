@@ -224,3 +224,24 @@ initWheel();
   }), { threshold: 0.25 });
   tiles.forEach((t) => io.observe(t));
 })();
+
+/* v4: command palette filter, by command name or by the words of its description */
+(() => {
+  const input = document.querySelector('[data-cmd-filter]');
+  const list = document.querySelector('[data-cmd-list]');
+  const empty = document.querySelector('[data-cmd-empty]');
+  if (!input || !list) return;
+  const rows = [...list.querySelectorAll('.cmd')];
+  const apply = () => {
+    const q = input.value.trim().toLowerCase().replace(/^\//, '');
+    let shown = 0;
+    rows.forEach((r) => {
+      const hit = !q || r.dataset.cmd.includes(q) || r.textContent.toLowerCase().includes(q);
+      r.hidden = !hit;
+      r.classList.toggle('is-first', hit && q && shown === 0);
+      if (hit) shown += 1;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  input.addEventListener('input', apply);
+})();
