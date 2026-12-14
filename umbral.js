@@ -207,3 +207,20 @@ initRoster();
 initClasses();
 initLadder();
 initWheel();
+
+/* v4: replay the hero pull on hover; fill the bento bars once they are on screen */
+(() => {
+  const pull = document.querySelector('[data-pull]');
+  if (pull) pull.addEventListener('mouseenter', () => {
+    pull.classList.add('is-replay');
+    void pull.offsetWidth;
+    pull.classList.remove('is-replay');
+  });
+  const tiles = document.querySelectorAll('.tile');
+  if (!tiles.length) return;
+  if (!('IntersectionObserver' in window)) { tiles.forEach((t) => t.classList.add('is-seen')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  tiles.forEach((t) => io.observe(t));
+})();

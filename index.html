@@ -38,7 +38,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css">
+<link rel="stylesheet" href="umbral.css?v=4d">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -126,6 +126,19 @@
         <div><dt data-i18n="fact.raids">Raids</dt><dd data-i18n="fact.raids.v">Up to 4 players</dd></div>
       </dl>
     </div></div>
+    <div class="hero-pull" aria-hidden="true" data-pull>
+      <div class="dc dc--float">
+        <div class="dc__bar"><span class="dc__hash">#</span><span>umbral</span></div>
+        <div class="dc__msg dc__msg--user"><span class="dc__av dc__av--user">P</span><div><p class="dc__name">Player <span class="dc__time">Today at 21:04</span></p><p class="dc__cmd"><span class="mono">/summon multi</span></p></div></div>
+        <div class="dc__msg"><img class="dc__av" src="img/umbra.webp" width="40" height="40" alt=""><div class="dc__body"><p class="dc__name">The Umbral <span class="dc__app">APP</span></p><p class="dc__text">Ten cards. Let's see if fate likes you.</p>
+          <div class="pull">
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/akaza.webp" width="600" height="900" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/mahito.webp" width="600" height="900" alt=""></div></div>
+            <div class="pull__card pull__card--lr"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/card/gojo_lr_d0.webp" width="440" height="660" alt=""></div><span class="pull__tag mono">LR</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
   </section>
 
   <!-- PLAY: how the game looks in Discord; the frames are the bot's own battle renders (newonen/the-umbral img/shots) -->
@@ -228,29 +241,43 @@
   <!-- MODES: four open cards, one verb each; frames are the game's own art -->
   <section class="section" id="modes" aria-labelledby="modes-h">
     <div class="wrap">
-      <div class="grid grid--top modes">
-        <div class="span-6">
-        <div class="section-head"><h2 id="modes-h"><span data-i18n="modes.h">Four game modes.</span> <span class="muted" data-i18n="modes.m">Each one keeps its own team.</span></h2></div>
-        <div class="mode-list">
-          <article class="mode-row">
-            <div><p class="t-label muted mono">/raid spawn · 4 players</p><h3 data-i18n="mode.raid.h">Raid a boss together</h3><p data-i18n="mode.raid.p">Open a lobby, call up to three friends and pick Easy, Hard or Impossible.</p></div>
-            <img class="mode-row__img" src="img/raid.webp" width="600" height="900" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy">
-          </article>
-          <article class="mode-row">
-            <div><p class="t-label muted mono">/dungeon enter · events</p><h3 data-i18n="mode.dungeon.h">Run an event Dungeon</h3><p data-i18n="mode.dungeon.p">Rooms in a row with no healing between. Trade the fragments for rare skins.</p></div>
-            <img class="mode-row__img" src="img/dungeon.webp" width="600" height="900" alt="Aurora under purple lightning" loading="lazy">
-          </article>
-          <article class="mode-row">
-            <div><p class="t-label muted mono">/arena fight · 5 tickets</p><h3 data-i18n="mode.arena.h">Climb the Ranked Arena</h3><p data-i18n="mode.arena.p">Five cards, one ban each side, three fight. Bronze to Champion every 28 days.</p></div>
-            <img class="mode-row__img" src="img/char/ainz_ooal_gown.webp" width="600" height="900" alt="Ainz Ooal Gown on his throne" loading="lazy">
-          </article>
-        </div>
-        </div>
-        <article class="card card--open span-5 start-8 mode-big">
-          <div class="panel"><img class="frame__img" src="img/hunt.webp" alt="Veldora Tempest above a storm" loading="lazy"></div>
-          <p class="t-label muted mono">/hunt · 5 stamina</p>
-          <h3 data-i18n="mode.hunt.h">Climb the Hunt</h3>
-          <p data-i18n="mode.hunt.p">18 areas and 324 floors, from Cursed Shibuya to the Northern Plateau.</p>
+      <div class="section-head"><h2 id="modes-h"><span data-i18n="modes.h">Four game modes.</span> <span class="muted" data-i18n="modes.m">Each one keeps its own team.</span></h2></div>
+      <div class="bento">
+        <article class="tile tile--hunt">
+          <img class="tile__bg" src="img/hunt.webp" alt="Veldora Tempest above a storm" loading="lazy">
+          <div class="tile__body">
+            <p class="t-label mono">/hunt · 5 stamina</p>
+            <h3 data-i18n="mode.hunt.h">Climb the Hunt</h3>
+            <p data-i18n="mode.hunt.p">18 areas and 324 floors, from Cursed Shibuya to the Northern Plateau.</p>
+            <div class="frag frag--floor" aria-hidden="true"><div class="frag__row"><span class="mono">Cursed Shibuya</span><span class="mono">Floor 7 / 324</span></div><div class="bar"><span style="--v:.4"></span></div></div>
+          </div>
+        </article>
+        <article class="tile tile--raid">
+          <img class="tile__bg" src="img/raid.webp" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy">
+          <div class="tile__body">
+            <p class="t-label mono">/raid spawn · 4 players</p>
+            <h3 data-i18n="mode.raid.h">Raid a boss together</h3>
+            <p data-i18n="mode.raid.p">Open a lobby, call up to three friends and pick Easy, Hard or Impossible.</p>
+            <div class="frag" aria-hidden="true"><div class="frag__row"><span class="party"><img src="img/heroes/jjk/yuji_itadori.webp" alt=""><img src="img/heroes/jjk/megumi_fushiguro.webp" alt=""><img src="img/heroes/jjk/nobara_kugisaki.webp" alt=""><img src="img/heroes/jjk/satoru_gojo.webp" alt=""></span><span class="mono">Boss HP 62%</span></div><div class="bar bar--hp"><span style="--v:.62"></span></div></div>
+          </div>
+        </article>
+        <article class="tile tile--arena">
+          <img class="tile__bg" src="img/char/ainz_ooal_gown.webp" alt="Ainz Ooal Gown on his throne" loading="lazy">
+          <div class="tile__body">
+            <p class="t-label mono">/arena fight · 5 tickets</p>
+            <h3 data-i18n="mode.arena.h">Climb the Ranked Arena</h3>
+            <p data-i18n="mode.arena.p">Five cards, one ban each side, three fight. Bronze to Champion every 28 days.</p>
+            <ol class="ladder-mini" aria-hidden="true"><li>Bronze</li><li>Silver</li><li class="is-on">Gold</li><li>Platinum</li><li>Diamond</li><li>Champion</li></ol>
+          </div>
+        </article>
+        <article class="tile tile--dungeon">
+          <img class="tile__bg" src="img/dungeon.webp" alt="Aurora under purple lightning" loading="lazy">
+          <div class="tile__body">
+            <p class="t-label mono">/dungeon enter · events</p>
+            <h3 data-i18n="mode.dungeon.h">Run an event Dungeon</h3>
+            <p data-i18n="mode.dungeon.p">Rooms in a row with no healing between. Trade the fragments for rare skins.</p>
+            <ol class="rooms" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-on"></li><li></li><li></li></ol>
+          </div>
         </article>
       </div>
     </div>
@@ -452,6 +479,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js"></script>
+<script type="module" src="umbral.js?v=4"></script>
 </body>
 </html>
