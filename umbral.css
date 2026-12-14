@@ -500,3 +500,14 @@ h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
   .path__node:nth-child(6)::after, .path__node:nth-child(12)::after { width: 2px; height: 18px; }
   .path__area { font-size: 15px; }
 }
+
+/* ---------- v4: the pair and what it gives ---------- */
+.pair-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6, 48px); align-items: center; margin-top: var(--s-7, 40px); padding-top: var(--s-5, 32px); border-top: 1px solid rgb(255 255 255 / .08); }
+.pair-row .pair-read { margin-top: 0; }
+.pair-fx { display: grid; gap: 8px; padding: 20px 24px; border-radius: 14px; background: rgb(255 255 255 / .04); border: 1px solid rgb(201 168 130 / .25); min-height: 132px; align-content: start; }
+.pair-fx p { margin: 0; }
+.pair-fx__k { color: var(--p-accent); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.pair-fx__v { color: #fff; font-size: 18px; line-height: 1.45; }
+.pair-fx__note { color: var(--muted, #9a948d); font-size: 14px; line-height: 1.5; }
+.pair-fx__v:empty { display: none; }
+@media (max-width: 1023px) { .pair-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-4, 20px); } }

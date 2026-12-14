@@ -38,7 +38,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=5c">
+<link rel="stylesheet" href="umbral.css?v=6">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -246,7 +246,14 @@
         <button type="button" class="class-card" data-class="Tank" aria-pressed="false"><img src="img/char/monkey_d_luffy.webp" width="600" height="900" alt=""><span class="class-card__name">Tank</span><span class="class-card__rule" data-i18n="class.Tank">Soaks the hits and taunts enemies to protect the team.</span></button>
         <button type="button" class="class-card" data-class="Support" aria-pressed="false"><img src="img/char/rimuru_tempest.webp" width="600" height="900" alt=""><span class="class-card__name">Support</span><span class="class-card__rule" data-i18n="class.Support">Heals, shields and clears debuffs to keep the team alive.</span></button>
       </div>
-      <p class="pair-read" aria-live="polite" data-pair-read>Tank + Support = <strong>Bulwark</strong></p>
+      <div class="pair-row" aria-live="polite">
+        <p class="pair-read" data-pair-read>Tank + Support = <strong>Bulwark</strong></p>
+        <div class="pair-fx">
+          <p class="pair-fx__k mono" data-pair-label>Pair bonus</p>
+          <p class="pair-fx__v" data-pair-fx>Your Tank takes 10% less damage while a Support is alive.</p>
+          <p class="pair-fx__note" data-pair-note>Every two different classes in your team form a pair, and all of a team's pairs work at once.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -533,10 +540,10 @@
 </nav>
 
 <script src="roster-data.js"></script>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js?v=5"></script>
+<script type="module" src="umbral.js?v=6"></script>
 </body>
 </html>

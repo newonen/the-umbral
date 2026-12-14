@@ -96,19 +96,26 @@ function initClasses() {
   const root = document.querySelector('[data-classes]');
   const read = document.querySelector('[data-pair-read]');
   if (!root || !read) return;
+  const fx = document.querySelector('[data-pair-fx]');
+  const label = document.querySelector('[data-pair-label]');
+  const note = document.querySelector('[data-pair-note]');
+  if (label) label.textContent = t('pairfx.lbl');
+  if (note) note.textContent = t('pairfx.note');
+  const clearFx = () => { if (fx) fx.textContent = ''; };
   const cards = [...root.querySelectorAll('[data-class]')];
   let picked = ['Tank', 'Support'];
 
   const render = () => {
     cards.forEach((c) => c.setAttribute('aria-pressed', String(picked.includes(c.dataset.class))));
-    if (picked.length < 2) { read.textContent = t('js.pick2'); return; }
+    if (picked.length < 2) { read.textContent = t('js.pick2'); clearFx(); return; }
     const [a, b] = picked;
     const p = pairOf(a, b);
-    if (!p) { read.textContent = t('js.same'); return; }
+    if (!p) { read.textContent = t('js.same'); clearFx(); return; }
     const [before, after] = t('js.pair', { a, b, p: '\u0000' }).split('\u0000');
     const strong = document.createElement('strong');
     strong.textContent = p;
     read.replaceChildren(before, strong, after || '');
+    if (fx) fx.textContent = t(`pairfx.${p}`);
   };
 
   cards.forEach((card) => card.addEventListener('click', () => {
