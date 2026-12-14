@@ -511,3 +511,7 @@ h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
 .pair-fx__note { color: var(--muted, #9a948d); font-size: 14px; line-height: 1.5; }
 .pair-fx__v:empty { display: none; }
 @media (max-width: 1023px) { .pair-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-4, 20px); } }
+
+/* ---------- elements: Rift and Aether side by side, Neutral under them ---------- */
+.wheel__core { flex-wrap: wrap; justify-content: center; width: calc(2 * 76px + var(--s-3)); row-gap: var(--s-2, 8px); }
+@media (max-width: 1023px) { .wheel__core { width: calc(2 * 64px + var(--s-3)); } }
