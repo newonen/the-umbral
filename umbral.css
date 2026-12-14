@@ -168,7 +168,7 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 /* ---------- Summon ---------- */
 .summon__art { aspect-ratio: 4 / 5; }
 .summon__art .frame__img { object-position: 50% 25%; }
-.close__word { padding-top: .12em; line-height: 1.05; }
+.close__word { padding-top: .12em; line-height: 1.05; letter-spacing: -0.01em; }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 1023px) {
