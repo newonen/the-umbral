@@ -56,9 +56,9 @@ function initRoster() {
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', c.n);
       const img = document.createElement('img');
-      img.src = `img/char/${c.id}_t.webp`;
       img.alt = '';
-      img.width = 120; img.height = 180; img.loading = 'lazy';
+      img.width = 120; img.height = 180; img.loading = 'lazy'; // before src, or the browser fetches it at once
+      img.src = `img/char/${c.id}_t.webp`;
       b.append(img);
       if (c.lr) { const tag = document.createElement('span'); tag.className = 'lr'; tag.textContent = 'LR'; b.append(tag); }
       b.addEventListener('click', () => show(c));
@@ -79,8 +79,10 @@ function initRoster() {
     b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', series);
     const img = document.createElement('img');
-    img.src = `img/series/${SLUG[series] || 'jjk'}.webp`;
     img.alt = ''; img.width = 360; img.height = 540; img.loading = 'lazy';
+    img.sizes = '(max-width: 1023px) 18vw, 120px';
+    img.srcset = `img/series/${SLUG[series] || 'jjk'}_s.webp 160w, img/series/${SLUG[series] || 'jjk'}.webp 360w`;
+    img.src = `img/series/${SLUG[series] || 'jjk'}.webp`;
     b.append(img);
     b.addEventListener('click', () => {
       fill(series);
@@ -251,4 +253,23 @@ initWheel();
     if (empty) empty.hidden = shown > 0;
   };
   input.addEventListener('input', apply);
+})();
+
+/* hunt.html: a link from the map (or from outside) opens its area */
+(() => {
+  if (!document.querySelector('.areas')) return;
+  // the portraits of an area load when it opens (toggle does not bubble, so it is caught on the way down)
+  document.querySelector('.areas').addEventListener('toggle', (e) => {
+    e.target.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+  }, true);
+  const open = () => {
+    const area = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!area || !area.matches('.area')) return;
+    area.open = true;
+    area.scrollIntoView({ block: 'start' });
+  };
+  window.addEventListener('hashchange', open);
+  // the same link twice does not change the hash
+  document.querySelectorAll('.path a').forEach((a) => a.addEventListener('click', () => { if (a.hash === location.hash) open(); }));
+  open();
 })();

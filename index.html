@@ -38,14 +38,11 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=7b">
+<link rel="stylesheet" href="umbral.css?v=9">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- type: software (site-kind gaming)
@@ -53,41 +50,46 @@
      rhythm dark-band, buttons block, mark wordmark, grounds none
      palette lunar-grey-bronze: a near-black ground lets the card art carry the colour; the bronze accent
      answers the gold of the SR and LR card frames.
-     moments: word-highlight in #ren (the secret raid statement)
      languages: en (in the markup), pt, it, de, fr, ru (i18n.js, data-i18n keys) -->
+<script>
+/* links from before the page was split: #roster and the others now have their own page */
+(() => { const to = { roster: 'heroes.html', rarity: 'heroes.html#rarity', classes: 'classes.html', elements: 'classes.html#elements', modes: 'modes.html', ren: 'modes.html#ren', path: 'hunt.html', summon: 'summon.html', commands: 'commands.html', why: 'about.html' }[location.hash.slice(1)];
+  if (to) { const [page, hash] = to.split('#'); location.replace(page + location.search + (hash ? '#' + hash : '')); } })();
+</script>
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
     <a class="nav__logo" href="#top">The Umbral</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="#roster"><span data-i18n="nav.game">Game</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="heroes.html"><span data-i18n="nav.game">Game</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label" data-i18n="menu.cards">Cards</p>
-              <a href="#roster"><span data-i18n="menu.roster">Roster</span><span data-i18n="menu.roster.d">207 heroes, 20 series</span></a>
-              <a href="#classes"><span data-i18n="menu.classes">Classes and pairs</span><span data-i18n="menu.classes.d">Six jobs, fifteen pairs</span></a>
-              <a href="#rarity"><span data-i18n="menu.rarity">Rarity and ascension</span><span data-i18n="menu.rarity.d">From R to a D5 LR</span></a>
+              <a href="heroes.html"><span data-i18n="menu.roster">Roster</span><span data-i18n="menu.roster.d">207 heroes, 20 series</span></a>
+              <a href="classes.html"><span data-i18n="menu.classes">Classes and pairs</span><span data-i18n="menu.classes.d">Six jobs, fifteen pairs</span></a>
+              <a href="heroes.html#rarity"><span data-i18n="menu.rarity">Rarity and ascension</span><span data-i18n="menu.rarity.d">From R to a D5 LR</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label" data-i18n="menu.play">Play</p>
-              <a href="#play"><span data-i18n="menu.discord">Play in Discord</span><span data-i18n="menu.discord.d">Real fights, right in chat</span></a>
-              <a href="#modes"><span data-i18n="menu.modes">Hunt, Raids, Dungeons, Arena</span><span data-i18n="menu.modes.d">Four ways to fight</span></a>
-              <a href="#ren"><span data-i18n="menu.ren">The secret Raid</span><span data-i18n="menu.ren.d">Ren, the Fractured Soul</span></a>
-              <a href="#summon"><span data-i18n="menu.summon">Summon banners</span><span data-i18n="menu.summon.d">One free multi a day</span></a>
+              <a href="hunt.html"><span data-i18n="door.hunt.h">Hunt All the Floors</span><span data-i18n="menu.hunt.d">18 areas, 324 floors</span></a>
+              <a href="modes.html"><span data-i18n="menu.modes">Hunt, Raids, Dungeons, Arena</span><span data-i18n="menu.modes.d">Four ways to fight</span></a>
+              <a href="modes.html#ren"><span data-i18n="menu.ren">The secret Raid</span><span data-i18n="menu.ren.d">Ren, the Fractured Soul</span></a>
+              <a href="summon.html"><span data-i18n="menu.summon">Summon banners</span><span data-i18n="menu.summon.d">One free multi a day</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="#ren">
-              <div class="panel"><img class="frame__img" src="img/ren2.webp" alt="Ren, the Fractured Soul" loading="lazy"></div>
+            <a class="menu-card span-3 start-10" href="modes.html#ren">
+              <div class="panel"><img width="800" height="1200" class="frame__img" src="img/ren2.webp" alt="Ren, the Fractured Soul" loading="lazy"></div>
               <span class="t-card" data-i18n="menu.card.t">Ren waits past Impossible</span>
               <span class="t-small muted" data-i18n="menu.card.d">An LR no banner sells</span>
             </a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#modes" data-i18n="nav.modes">Modes</a></div>
-      <div class="nav__item"><a class="nav__link" href="#summon" data-i18n="nav.summons">Summons</a></div>
-      <div class="nav__item"><a class="nav__link" href="#news" data-i18n="nav.news">Updates</a></div>
+      <div class="nav__item"><a class="nav__link" href="hunt.html">Hunt</a></div>
+      <div class="nav__item"><a class="nav__link" href="modes.html" data-i18n="nav.modes">Modes</a></div>
+      <div class="nav__item"><a class="nav__link" href="summon.html" data-i18n="nav.summons">Summons</a></div>
+      <div class="nav__item"><a class="nav__link" href="updates.html" data-i18n="nav.news">Updates</a></div>
     </nav>
     <div class="nav__actions">
       <label class="lang lang--nav">
@@ -108,15 +110,15 @@
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/hero.webp" width="2400" height="1350" alt="Umbra under a cracked crown, with Ryomen Sukuna grinning behind her" data-i18n-alt="hero.alt" style="--ly-pos: 72% 30%; --ly-pos-phone: 70% 20%" fetchpriority="high">
+    <img class="hero__bg" src="img/hero.webp" srcset="img/hero-1200.webp 1200w, img/hero.webp 2400w" sizes="(max-width: 767px) 165vw, 100vw" width="2400" height="1350" alt="Umbra under a cracked crown, with Ryomen Sukuna grinning behind her" data-i18n-alt="hero.alt" style="--ly-pos: 72% 30%; --ly-pos-phone: 70% 20%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <a class="hero-pill" href="#news"><span class="hero-pill__v mono">v0.79</span><span data-i18n="hero.pill">Class Act: six classes are live</span></a>
+        <a class="hero-pill" href="updates.html"><!--PILL:START--><span class="hero-pill__v mono">v0.81</span><span>Eye Contact</span><!--PILL:END--></a>
         <h1 id="hero-h" data-i18n="hero.h1">The Umbral: anime card battles</h1>
         <p class="hero__lead" data-i18n="hero.lead">Live on Discord now. Type /start for ten free cards with one LR, then build a team of three and climb 324 Hunt floors.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#roster" data-i18n="hero.cta2">Meet the roster</a>
+          <a class="btn btn--secondary" href="heroes.html" data-i18n="hero.cta2">Meet the roster</a>
         </div>
       </div>
       <dl class="hero__facts">
@@ -132,10 +134,10 @@
         <div class="dc__msg dc__msg--user"><span class="dc__av dc__av--user">P</span><div><p class="dc__name">Player <span class="dc__time">Today at 21:04</span></p><p class="dc__cmd"><span class="mono">/summon</span></p></div></div>
         <div class="dc__msg"><img class="dc__av" src="img/umbra.webp" width="40" height="40" alt=""><div class="dc__body"><p class="dc__name">The Umbral <span class="dc__app">APP</span></p><p class="dc__text">Five cards. Let's see if fate likes you.</p>
           <div class="pull">
-            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/akaza.webp" width="600" height="900" alt=""></div></div>
-            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/mahito.webp" width="600" height="900" alt=""></div></div>
-            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/albedo.webp" width="600" height="900" alt=""></div></div>
-            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/char/ainz_ooal_gown.webp" width="600" height="900" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img loading="lazy" class="pull__face" src="img/char/akaza_m.webp" width="240" height="360" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img loading="lazy" class="pull__face" src="img/char/mahito_m.webp" width="240" height="360" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img loading="lazy" class="pull__face" src="img/char/albedo_m.webp" width="240" height="360" alt=""></div></div>
+            <div class="pull__card"><div class="pull__in"><span class="pull__back"></span><img loading="lazy" class="pull__face" src="img/char/ainz_ooal_gown_m.webp" width="240" height="360" alt=""></div></div>
             <div class="pull__card pull__card--lr"><div class="pull__in"><span class="pull__back"></span><img class="pull__face" src="img/card/gojo_lr_d0.webp" width="440" height="660" alt=""></div><span class="pull__tag mono">LR</span></div>
           </div>
         </div></div>
@@ -165,11 +167,11 @@
             <div><p class="dc__name">Player <span class="dc__time">Today at 21:04</span></p><p class="dc__cmd"><span class="mono" data-play-cmd>/hunt</span></p></div>
           </div>
           <div class="dc__msg">
-            <img class="dc__av" src="img/umbra.webp" width="40" height="40" alt="">
+            <img loading="lazy" class="dc__av" src="img/umbra.webp" width="40" height="40" alt="">
             <div class="dc__body">
               <p class="dc__name">The Umbral <span class="dc__app">APP</span></p>
               <p class="dc__text" data-play-text>Floor 7, Cursed Shibuya. Try not to embarrass me.</p>
-              <img class="dc__shot" src="img/shots/hunt.webp" width="900" height="730" alt="A Hunt battle board in Discord: your three cards against three enemies, with damage numbers" data-play-shot>
+              <img loading="lazy" class="dc__shot" src="img/shots/hunt.webp" width="900" height="730" alt="A Hunt battle board in Discord: your three cards against three enemies, with damage numbers" data-play-shot>
             </div>
           </div>
           <div class="dc__input" aria-hidden="true">Message #umbral-battles</div>
@@ -178,326 +180,56 @@
     </div>
   </section>
 
-  <!-- COMMANDS: the bot's own slash commands and their descriptions (src/commands.js), filterable -->
-  <section class="section" id="commands" aria-labelledby="commands-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head"><h2 id="commands-h"><span data-i18n="cmds.h">Everything starts with a slash.</span> <span class="muted" data-i18n="cmds.m">Type a word to find the command.</span></h2></div>
-      </div>
-      <div class="span-6 start-7">
-        <div class="palette">
-          <label class="palette__field"><span class="palette__slash mono" aria-hidden="true">/</span><span class="sr-only" data-i18n="cmds.label">Search commands</span><input type="search" data-cmd-filter autocomplete="off" spellcheck="false" placeholder="hunt, raid, arena…" data-i18n-placeholder="cmds.ph"></label>
-          <ul class="palette__list" data-cmd-list>
-          <li class="cmd" data-cmd="start"><span class="cmd__name mono">/start</span><span class="cmd__desc" data-i18n="cmd.start">New here? Meet Umbra and open your free Welcome Pack.</span></li>
-          <li class="cmd" data-cmd="hunt"><span class="cmd__name mono">/hunt</span><span class="cmd__desc" data-i18n="cmd.hunt">Floor-based Hunt: areas with 18 floors each.</span></li>
-          <li class="cmd" data-cmd="summon"><span class="cmd__name mono">/summon</span><span class="cmd__desc" data-i18n="cmd.summon">Five cards a pull, with a small chance of a Lucky extra UR or better.</span></li>
-          <li class="cmd" data-cmd="team"><span class="cmd__name mono">/team</span><span class="cmd__desc" data-i18n="cmd.team">Set your five-card Arena team, which is also your defense.</span></li>
-          <li class="cmd" data-cmd="raid"><span class="cmd__name mono">/raid</span><span class="cmd__desc" data-i18n="cmd.raid">Shared-HP bosses for up to four players.</span></li>
-          <li class="cmd" data-cmd="arena"><span class="cmd__name mono">/arena</span><span class="cmd__desc" data-i18n="cmd.arena">Ranked Arena: bans, rating, seasons and the Arena Shop.</span></li>
-          <li class="cmd" data-cmd="dungeon"><span class="cmd__name mono">/dungeon</span><span class="cmd__desc" data-i18n="cmd.dungeon">Event Dungeons: climb the floors for cosmetics and rare skins.</span></li>
-          <li class="cmd" data-cmd="codex"><span class="cmd__name mono">/codex</span><span class="cmd__desc" data-i18n="cmd.codex">Every character, their cards, class, skills and full art.</span></li>
-          <li class="cmd" data-cmd="market"><span class="cmd__name mono">/market</span><span class="cmd__desc" data-i18n="cmd.market">The Global Market: buy and sell cards with other players.</span></li>
-          <li class="cmd" data-cmd="clan"><span class="cmd__name mono">/clan</span><span class="cmd__desc" data-i18n="cmd.clan">Player clans across servers.</span></li>
-          <li class="cmd" data-cmd="vote"><span class="cmd__name mono">/vote</span><span class="cmd__desc" data-i18n="cmd.vote">Vote on top.gg every 12 hours for a free multi, a Lucky Bag and Gold.</span></li>
-          <li class="cmd" data-cmd="shop"><span class="cmd__name mono">/shop</span><span class="cmd__desc" data-i18n="cmd.shop">Every pack in one place, plus the Series of the Day.</span></li>
-          </ul>
-          <p class="palette__empty" data-cmd-empty hidden data-i18n="cmds.none">No command matches that word.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ROSTER: every hero of config/roster.json, the game's own art (assets/art) -->
-  <section class="section" id="roster" style="--h:2" aria-labelledby="roster-h">
-    <div class="wrap" data-roster>
-      <div class="group">
-        <div class="section-head">
-          <h2 id="roster-h"><span data-i18n="roster.h">The roster: 207 heroes from 20 anime series.</span> <span class="muted" data-i18n="roster.m">Pick a series card, then a hero.</span></h2>
-        </div>
-        <ul class="series-wall" data-series-wall aria-label="Series"></ul>
-      </div>
-      <div class="grid grid--top roster">
-        <div class="roster__side span-6">
-          <p class="roster__current" data-roster-current>Jujutsu Kaisen</p>
-          <ul class="roster__grid" data-roster-grid aria-label="Heroes"></ul>
-        </div>
-        <figure class="roster__stage span-5 start-8" data-roster-stage>
-          <img class="roster__art" src="img/char/satoru_gojo.webp" width="600" height="900" alt="Satoru Gojo" data-roster-art>
-          <div class="roster__info" aria-live="polite">
-            <p class="roster__series-name" data-roster-series>Jujutsu Kaisen</p>
-            <p class="roster__name" data-roster-name>Satoru Gojo</p>
-            <p class="roster__meta"><img src="img/el/rift.webp" width="24" height="24" alt="" data-roster-el><span data-roster-meta>Rift · Breaker · Tier S+ · R → LR</span></p>
-            <p class="roster__skill" data-roster-skill>Main skill: Hollow Purple</p>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- CLASSES: the six classes of the combat revamp (0.79.0) and their pairs (src/revamp.js) -->
-  <section class="section" id="classes" aria-labelledby="classes-h">
+
+
+
+
+
+
+
+  <!-- DOORS: the home only introduces the game; each door opens the page with the detail -->
+  <section class="section doors-section" id="explore" aria-labelledby="explore-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="classes-h"><span data-i18n="classes.h">Six classes, fifteen pairs.</span> <span class="muted" data-i18n="classes.m">Pick two classes to see the pair they form.</span></h2></div>
-      <div class="classes" data-classes>
-        <button type="button" class="class-card" data-class="Duelist" aria-pressed="false"><img src="img/char/ichigo_kurosaki.webp" width="600" height="900" alt=""><span class="class-card__name">Duelist</span><span class="class-card__rule" data-i18n="class.Duelist">Goes for the strongest enemy. +15% against anyone with more Base Power.</span></button>
-        <button type="button" class="class-card" data-class="Assassin" aria-pressed="false"><img src="img/char/sung_jinwoo.webp" width="600" height="900" alt=""><span class="class-card__name">Assassin</span><span class="class-card__rule" data-i18n="class.Assassin">Finishes the weakest. +25% against enemies below 30% HP.</span></button>
-        <button type="button" class="class-card" data-class="Breaker" aria-pressed="false"><img src="img/char/satoru_gojo.webp" width="600" height="900" alt=""><span class="class-card__name">Breaker</span><span class="class-card__rule" data-i18n="class.Breaker">Hits the toughest and ignores 25% of their DEF or RES.</span></button>
-        <button type="button" class="class-card" data-class="Hunter" aria-pressed="false"><img src="img/char/ryomen_sukuna.webp" width="600" height="900" alt=""><span class="class-card__name">Hunter</span><span class="class-card__rule" data-i18n="class.Hunter">Goes for healers and buffers. +20% against them.</span></button>
-        <button type="button" class="class-card" data-class="Tank" aria-pressed="false"><img src="img/char/monkey_d_luffy.webp" width="600" height="900" alt=""><span class="class-card__name">Tank</span><span class="class-card__rule" data-i18n="class.Tank">Soaks the hits and taunts enemies to protect the team.</span></button>
-        <button type="button" class="class-card" data-class="Support" aria-pressed="false"><img src="img/char/rimuru_tempest.webp" width="600" height="900" alt=""><span class="class-card__name">Support</span><span class="class-card__rule" data-i18n="class.Support">Heals, shields and clears debuffs to keep the team alive.</span></button>
-      </div>
-      <div class="pair-row" aria-live="polite">
-        <p class="pair-read" data-pair-read>Tank + Support = <strong>Bulwark</strong></p>
-        <div class="pair-fx">
-          <p class="pair-fx__k mono" data-pair-label>Pair bonus</p>
-          <p class="pair-fx__v" data-pair-fx>Your Tank takes 10% less damage while a Support is alive.</p>
-          <p class="pair-fx__note" data-pair-note>Every two different classes in your team form a pair, and all of a team's pairs work at once.</p>
-        </div>
+      <div class="section-head"><h2 id="explore-h"><span data-i18n="door.h">Every part of the game has its own page.</span> <span class="muted" data-i18n="door.m">Open the one you came for.</span></h2></div>
+      <div class="doors">
+        <a class="door" href="hunt.html"><img src="img/doors/hunt.webp" width="720" height="450" alt="Veldora Tempest above a storm" loading="lazy"><div class="door__text"><h3 data-i18n="door.hunt.h">Hunt All the Floors</h3><p data-i18n="door.hunt.p">18 areas and 324 floors: every boss, its level and what to bring.</p><span class="link" data-i18n="door.hunt.c">See every floor</span></div></a>
+        <a class="door" href="heroes.html"><img src="img/doors/heroes.webp" width="720" height="450" alt="Monkey D. Luffy in Gear 5" loading="lazy"><div class="door__text"><h3 data-i18n="door.heroes.h">207 heroes from 20 anime series</h3><p data-i18n="door.heroes.p">Find a hero, see their class, element and main skill, and every card frame.</p><span class="link" data-i18n="door.heroes.c">Meet the heroes</span></div></a>
+        <a class="door" href="classes.html"><img src="img/doors/classes.webp" width="720" height="450" alt="Ichigo Kurosaki with his sword drawn" loading="lazy"><div class="door__text"><h3 data-i18n="door.classes.h">Classes and elements</h3><p data-i18n="door.classes.p">Who your cards aim at, which pairs they form and what beats what.</p><span class="link" data-i18n="door.classes.c">Learn the matchups</span></div></a>
+        <a class="door" href="modes.html"><img src="img/doors/modes.webp" width="720" height="450" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy"><div class="door__text"><h3 data-i18n="door.modes.h">Raids, Dungeons and the Arena</h3><p data-i18n="door.modes.p">Bosses for four players, event rooms, ranked fights and one secret Raid.</p><span class="link" data-i18n="door.modes.c">See the modes</span></div></a>
+        <a class="door" href="summon.html"><img src="img/doors/summon.webp" width="720" height="450" alt="Satoru Gojo raising two fingers" loading="lazy"><div class="door__text"><h3 data-i18n="door.summon.h">Summon banners</h3><p data-i18n="door.summon.p">What each pull costs in Gold and the odds of an LR.</p><span class="link" data-i18n="door.summon.c">Check the odds</span></div></a>
+        <a class="door" href="guide.html"><img src="img/doors/guide.webp" width="720" height="450" alt="Umbra, the host of the game" loading="lazy"><div class="door__text"><h3 data-i18n="door.guide.h">New here?</h3><p data-i18n="door.guide.p">From adding the bot to your first Raid, one step at a time.</p><span class="link" data-i18n="door.guide.c">Read the guide</span></div></a>
       </div>
     </div>
   </section>
 
-  <!-- RARITY: the same hero at every rarity, the game's real card frames -->
-  <section class="section" id="rarity" aria-labelledby="rarity-h">
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <div><h2 id="rarity-h"><span data-i18n="rarity.h">One Gojo, five card frames.</span> <span class="muted" data-i18n="rarity.m">Merge copies up the ladder, then ascend to D5.</span></h2></div>
-      </div>
-      <div class="ladder" data-ladder>
-        <ol class="ladder__cards">
-          <li><button type="button" class="ladder__card" data-step="0" aria-pressed="false"><img src="img/card/gojo_r_d0.webp" width="440" height="660" alt="Satoru Gojo, R"><span class="ladder__tag">R</span></button></li>
-          <li><button type="button" class="ladder__card" data-step="1" aria-pressed="false"><img src="img/card/gojo_sr_d0.webp" width="440" height="660" alt="Satoru Gojo, SR"><span class="ladder__tag">SR</span></button></li>
-          <li><button type="button" class="ladder__card" data-step="2" aria-pressed="false"><img src="img/card/gojo_ur_d0.webp" width="440" height="660" alt="Satoru Gojo, UR"><span class="ladder__tag">UR</span></button></li>
-          <li><button type="button" class="ladder__card" data-step="3" aria-pressed="false"><img src="img/card/gojo_lr_d0.webp" width="440" height="660" alt="Satoru Gojo, LR"><span class="ladder__tag">LR</span></button></li>
-          <li><button type="button" class="ladder__card" data-step="4" aria-pressed="true"><img src="img/card/gojo_lr_d5.webp" width="440" height="660" alt="Satoru Gojo, LR D5"><span class="ladder__tag">LR D5</span></button></li>
-        </ol>
-        <p class="ladder__note" aria-live="polite" data-ladder-note data-i18n="ladder.4">Ascension upgrades the main skill at D1, D3 and D5. At D5 it takes its Awakened name and the card gets new art.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODES: four open cards, one verb each; frames are the game's own art -->
-  <section class="section" id="modes" aria-labelledby="modes-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="modes-h"><span data-i18n="modes.h">Four game modes.</span> <span class="muted" data-i18n="modes.m">Each one keeps its own team.</span></h2></div>
-      <div class="bento">
-        <article class="tile tile--hunt">
-          <img class="tile__bg" src="img/hunt.webp" alt="Veldora Tempest above a storm" loading="lazy">
-          <div class="tile__body">
-            <p class="t-label mono">/hunt · 5 stamina</p>
-            <h3 data-i18n="mode.hunt.h">Climb the Hunt</h3>
-            <p data-i18n="mode.hunt.p">18 areas and 324 floors, from Cursed Shibuya to the Northern Plateau.</p>
-            <div class="frag frag--floor" aria-hidden="true"><div class="frag__row"><span class="mono">Cursed Shibuya</span><span class="mono">Floor 7 / 324</span></div><div class="bar"><span style="--v:.4"></span></div></div>
-          </div>
-        </article>
-        <article class="tile tile--raid">
-          <img class="tile__bg" src="img/raid.webp" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy">
-          <div class="tile__body">
-            <p class="t-label mono">/raid spawn · 4 players</p>
-            <h3 data-i18n="mode.raid.h">Raid a boss together</h3>
-            <p data-i18n="mode.raid.p">Open a lobby, call up to three friends and pick Easy, Hard or Impossible.</p>
-            <div class="frag" aria-hidden="true"><div class="frag__row"><span class="party"><img src="img/heroes/jjk/yuji_itadori.webp" alt=""><img src="img/heroes/jjk/megumi_fushiguro.webp" alt=""><img src="img/heroes/jjk/nobara_kugisaki.webp" alt=""><img src="img/heroes/jjk/satoru_gojo.webp" alt=""></span><span class="mono">Boss HP 62%</span></div><div class="bar bar--hp"><span style="--v:.62"></span></div></div>
-          </div>
-        </article>
-        <article class="tile tile--arena">
-          <img class="tile__bg" src="img/char/ainz_ooal_gown.webp" alt="Ainz Ooal Gown on his throne" loading="lazy">
-          <div class="tile__body">
-            <p class="t-label mono">/arena fight · 5 tickets</p>
-            <h3 data-i18n="mode.arena.h">Climb the Ranked Arena</h3>
-            <p data-i18n="mode.arena.p">Five cards, one ban each side, three fight. Bronze to Champion every 28 days.</p>
-            <ol class="ladder-mini" aria-hidden="true"><li>Bronze</li><li>Silver</li><li class="is-on">Gold</li><li>Platinum</li><li>Diamond</li><li>Champion</li></ol>
-          </div>
-        </article>
-        <article class="tile tile--dungeon">
-          <img class="tile__bg" src="img/dungeon.webp" alt="Aurora under purple lightning" loading="lazy">
-          <div class="tile__body">
-            <p class="t-label mono">/dungeon enter · events</p>
-            <h3 data-i18n="mode.dungeon.h">Run an event Dungeon</h3>
-            <p data-i18n="mode.dungeon.p">Rooms in a row with no healing between. Trade the fragments for rare skins.</p>
-            <ol class="rooms" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-on"></li><li></li><li></li></ol>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ELEMENTS: the affinity wheel drawn from config/elements.json -->
-  <!-- PATH: the 18 Hunt areas in order, each ending on its series' boss (bot config/hunt.json) -->
-  <section class="section" id="path" aria-labelledby="path-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="path-h"><span data-i18n="path.h">18 areas, 324 floors.</span> <span class="muted" data-i18n="path.m">Every area ends on its series' strongest hero.</span></h2></div>
-      <ol class="path">
-          <li class="path__node"><img src="img/heroes/jjk/ryomen_sukuna.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">1–18</p><p class="path__area">Cursed Shibuya</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Ryomen Sukuna</p></div></li>
-          <li class="path__node"><img src="img/heroes/tensura/veldora_tempest.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">19–36</p><p class="path__area">Jura Forest</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Veldora Tempest</p></div></li>
-          <li class="path__node"><img src="img/heroes/eminence/cid_kagenou_shadow.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">37–54</p><p class="path__area">Shadow Sanctuary</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Cid Kagenou / Shadow</p></div></li>
-          <li class="path__node"><img src="img/heroes/naruto/sasuke_uchiha.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">55–72</p><p class="path__area">Valley of the End</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Sasuke Uchiha</p></div></li>
-          <li class="path__node"><img src="img/heroes/dragon_ball/son_goku.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">73–90</p><p class="path__area">Desert of Warriors</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Son Goku</p></div></li>
-          <li class="path__node"><img src="img/heroes/bleach/yhwach.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">91–108</p><p class="path__area">Hueco Mundo</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Yhwach</p></div></li>
-          <li class="path__node"><img src="img/heroes/one_piece/monkey_d_luffy.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">109–126</p><p class="path__area">New World Seas</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Monkey D. Luffy</p></div></li>
-          <li class="path__node"><img src="img/heroes/demon_slayer/muzan_kibutsuji.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">127–144</p><p class="path__area">Spider Web Mountain</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Muzan Kibutsuji</p></div></li>
-          <li class="path__node"><img src="img/heroes/hunter_x_hunter/gon_freecss.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">145–162</p><p class="path__area">Chimera Territory</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Gon Freecss</p></div></li>
-          <li class="path__node"><img src="img/heroes/fma/brotherhood_edward_elric.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">163–180</p><p class="path__area">Central Laboratory</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Edward Elric</p></div></li>
-          <li class="path__node"><img src="img/heroes/black_clover/asta.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">181–198</p><p class="path__area">Mana Dungeon</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Asta</p></div></li>
-          <li class="path__node"><img src="img/heroes/solo_leveling/sung_jinwoo.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">199–216</p><p class="path__area">Red Gate</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Sung Jinwoo</p></div></li>
-          <li class="path__node"><img src="img/heroes/fire_force/shinra_kusakabe.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">217–234</p><p class="path__area">Asakusa Inferno</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Shinra Kusakabe</p></div></li>
-          <li class="path__node"><img src="img/heroes/overlord/ainz_ooal_gown.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">235–252</p><p class="path__area">Great Tomb of Nazarick</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Ainz Ooal Gown</p></div></li>
-          <li class="path__node"><img src="img/heroes/one_punch_man/saitama.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">253–270</p><p class="path__area">Z-City Ruins</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Saitama</p></div></li>
-          <li class="path__node"><img src="img/heroes/sakamoto_days/taro_sakamoto.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">271–288</p><p class="path__area">Sakamoto Convenience Store</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Taro Sakamoto</p></div></li>
-          <li class="path__node"><img src="img/heroes/wistoria/will_serfort.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">289–306</p><p class="path__area">Regarden Magic Academy</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Will Serfort</p></div></li>
-          <li class="path__node"><img src="img/heroes/frieren/frieren.webp" width="120" height="180" alt="" loading="lazy"><div><p class="path__floors mono">307–324</p><p class="path__area">Northern Plateau</p><p class="path__boss"><span class="muted" data-i18n="path.boss">Boss</span> Frieren</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="elements" aria-labelledby="elements-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="elements-h"><span data-i18n="el.h">Eight elements tilt every card battle.</span> <span class="muted" data-i18n="el.m">Point at one to see what it beats.</span></h2>
-        </div>
-        <ul class="rows el-rows">
-          <li><span class="rows__name" data-i18n="el.adv">Advantage</span><span class="rows__value">×1.25</span><p data-i18n="el.adv.p">Each natural element beats the next one round the wheel.</p></li>
-          <li><span class="rows__name" data-i18n="el.dis">Disadvantage</span><span class="rows__value">×0.8</span><p data-i18n="el.dis.p">Hit the element that beats you and you lose a fifth.</p></li>
-          <li><span class="rows__name" data-i18n="el.clash">Rift against Aether</span><span class="rows__value">×1.35</span><p data-i18n="el.clash.p">The two outsiders clash hard with each other, both ways.</p></li>
-          <li><span class="rows__name" data-i18n="el.neutral">Neutral</span><span class="rows__value">×1</span><p data-i18n="el.neutral.p">Even against everything. Each round it takes the most common natural element on the field.</p></li>
-        </ul>
-        <p class="wheel__read" aria-live="polite" data-wheel-read>Water beats Fire: ×1.25.</p>
-      </div>
-      <div class="span-5 start-8">
-        <div class="wheel" data-wheel>
-          <svg class="wheel__lines" viewBox="0 0 400 400" aria-hidden="true">
-            <circle cx="200" cy="200" r="164" fill="none" stroke="currentColor" stroke-opacity=".14"/>
-            <g data-wheel-arrows></g>
-          </svg>
-          <button type="button" class="wheel__el" data-el="water" style="--a:-90deg"><img src="img/el/water.webp" width="64" height="64" alt=""><span data-i18n="e.water">Water</span></button>
-          <button type="button" class="wheel__el" data-el="fire" style="--a:-18deg"><img src="img/el/fire.webp" width="64" height="64" alt=""><span data-i18n="e.fire">Fire</span></button>
-          <button type="button" class="wheel__el" data-el="grass" style="--a:54deg"><img src="img/el/grass.webp" width="64" height="64" alt=""><span data-i18n="e.grass">Grass</span></button>
-          <button type="button" class="wheel__el" data-el="stone" style="--a:126deg"><img src="img/el/stone.webp" width="64" height="64" alt=""><span data-i18n="e.stone">Stone</span></button>
-          <button type="button" class="wheel__el" data-el="electric" style="--a:198deg"><img src="img/el/electric.webp" width="64" height="64" alt=""><span data-i18n="e.electric">Electric</span></button>
-          <div class="wheel__core">
-            <button type="button" class="wheel__el wheel__el--core" data-el="rift"><img src="img/el/rift.webp" width="56" height="56" alt=""><span data-i18n="e.rift">Rift</span></button>
-            <button type="button" class="wheel__el wheel__el--core" data-el="aether"><img src="img/el/aether.webp" width="56" height="56" alt=""><span data-i18n="e.aether">Aether</span></button>
-            <button type="button" class="wheel__el wheel__el--core" data-el="neutral"><img src="img/el/neutral.webp" width="56" height="56" alt=""><span data-i18n="e.neutral">Neutral</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- word-highlight: the secret Raid, a statement beside Ren's own art (assets/art/umbral_ren_d5) -->
-  <section class="section statement" id="ren" data-moment="word-highlight" aria-label="The secret Raid">
-    <div class="wrap grid grid--middle">
-      <div class="span-7">
-        <p class="t-label" data-i18n="ren.label">The secret Raid</p>
-        <p class="mo-wh__text" data-i18n-html="ren.text">Past the Impossible Raid waits Ren, the Fractured Soul, an LR no banner sells. Bring Sukuna, Rimuru or Shadow beside him and he takes their form: Ruin, Evolution or Shadow. Bring two and <strong>the resonance breaks</strong>.</p>
-      </div>
-      <div class="span-4 start-9">
-        <div class="frame frame--photo ren__art"><img class="frame__img" src="img/ren.webp" alt="Ren, the Fractured Soul, at full ascension" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SUMMON: the banners of src/catalog.js as a price list beside the summon art -->
-  <section class="section" id="summon" aria-labelledby="summon-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="summon-h"><span data-i18n="summon.h">Summon banners.</span> <span class="muted" data-i18n="summon.m">Five cards a pull, paid in Gold you earn.</span></h2></div>
-        <ul class="rows">
-          <li><span class="rows__name">Daily Multi</span><span class="rows__value" data-i18n="b.daily.v">Free, once a day</span><p data-i18n="b.daily.p">70% R, 25% SR, 4.5% UR, 0.5% LR.</p></li>
-          <li><span class="rows__name">Basic Multi</span><span class="rows__value">25,000 Gold</span><p data-i18n="b.basic.p">At least one SR. 60% R, 32% SR, 7% UR, 1% LR.</p></li>
-          <li><span class="rows__name">Premium Multi</span><span class="rows__value">50,000 Gold</span><p data-i18n="b.premium.p">At least one UR. 25% R, 56% SR, 18% UR, 1% LR.</p></li>
-          <li><span class="rows__name">Legendary Pack</span><span class="rows__value">200,000 Gold</span><p data-i18n="b.lr.p">No R at all: 74% SR, 20% UR, 6% LR.</p></li>
-          <li><span class="rows__name">Common Pack</span><span class="rows__value" data-i18n="b.common.v">One per level</span><p data-i18n="b.common.p">Each player level also pays 10,000 Gold.</p></li>
-        </ul>
-      </div>
-      <div class="span-5 start-8">
-        <div class="frame frame--photo summon__art"><img class="frame__img" src="img/summon.webp" alt="Satoru Gojo raising two fingers in a storm of purple light" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWS: the latest entries of the bot's config/changelog.json, with Umbra's own line (game text stays English) -->
+  <!-- NEWS: written by bot/tools/build_updates.py in the bot repo (game text stays English) -->
   <section class="section" id="news" aria-labelledby="news-h">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div><h2 id="news-h"><span data-i18n="news.h">Patch notes, in Umbra's words.</span> <span class="muted" data-i18n="news.m">The game updates every few days.</span></h2></div>
-        <a class="link" href="https://discord.gg/sQDGqMUbPa" data-i18n="news.more">Read every update on the support server</a>
+        <a class="link" href="updates.html" data-i18n="news.all">Read every update</a>
       </div>
-      <div class="news">
-          <article class="news-card">
-            <img class="news-card__art" src="img/char/orihime_inoue.webp" alt="Orihime Inoue, a Support" loading="lazy">
-            <p class="news-card__meta mono"><span>v0.79.4</span><time datetime="2026-12-13">2026-12-13</time></p>
-            <h3>Fact Check</h3>
-            <blockquote class="news-card__umbra">I told you to bring a Support with Rally. Nobody has Rally. I checked twice this time.</blockquote>
-            <ul class="news-card__items"><li>The <strong>Raid Tips</strong> against bosses that weaken your cards now point to Supports that grant immunity, which block the next debuff.</li></ul>
-          </article>
-          <article class="news-card">
-            <img class="news-card__art" src="img/shots/arena.webp" alt="A battle board in Discord, two teams of three cards" loading="lazy">
-            <p class="news-card__meta mono"><span>v0.79.1</span><time datetime="2026-12-12">2026-12-12</time></p>
-            <h3>Face to Face</h3>
-            <blockquote class="news-card__umbra">You used to press Fight and hope. Now you can read exactly what is about to hit you, and press Fight and hope anyway.</blockquote>
-            <ul class="news-card__items"><li>The <strong>battle board</strong> is now the battle animation in every server: Hunt, Dungeons, Raids, Arena and The Longest Night. The lightning bolts across the cards are gone.</li></ul>
-          </article>
-          <article class="news-card">
-            <img class="news-card__art" src="img/char/giyu_tomioka.webp" alt="Giyu Tomioka, a Tank" loading="lazy">
-            <p class="news-card__meta mono"><span>v0.79.0</span><time datetime="2026-12-12">2026-12-12</time></p>
-            <h3>Class Act</h3>
-            <blockquote class="news-card__umbra">I gave every hero a job description. Six of them, one rule each. Some of you will still read it upside down.</blockquote>
-            <ul class="news-card__items"><li><strong>Six classes.</strong> Every hero is now a Duelist, Assassin, Breaker, Hunter, Tank or Support, with its own target and bonus.</li></ul>
-          </article>
-      </div>
+      <div class="up-home"><!--NEWS:START-->
+        <a class="up-lead" href="updates.html"><img class="note__banner" src="img/updates/copycat-and-cure.webp" width="1200" height="640" alt="The Copy Ninja card with his five element forms, next to the Edo Tensei card" loading="lazy"><div class="up-lead__text"><p class="note__meta mono"><time datetime="2026-12-23">23 Dec 2026</time><span>v0.81.0</span><span data-i18n="up.t.cards">Cards</span></p><h3>A copycat joined the Arena. So did the cure.</h3><p>Incident report, filed by me. I sent two new Tanks in for a test fight. One of them walked out with somebody else's element.</p></div></a>
+        <div class="up-stack"><a class="up-side" href="updates.html#v0.80.0"><img class="note__umbra" src="img/umbra/umbra_trophy.webp" width="96" height="96" alt="" loading="lazy"><div><p class="note__meta mono"><time datetime="2026-12-14">14 Dec 2026</time><span>v0.80.0</span><span data-i18n="up.t.arena">Arena</span></p><h3>Season 1 left you something to wear</h3><p>The first Arena season is over and nobody leaves empty-handed. If you fought in it, even once, even badly, the <strong>Amethyst Ren</strong> skin is yours. It covers every Ren card and all of his forms, from D0 to the maxed D5.</p></div></a><a class="up-side" href="updates.html#v0.79.7"><img class="note__umbra" src="img/umbra/umbra_cry.webp" width="96" height="96" alt="" loading="lazy"><div><p class="note__meta mono"><time datetime="2026-12-14">14 Dec 2026</time><span>v0.79.7</span><span data-i18n="up.t.events">Events</span></p><h3>I owe you 900 Fragments</h3><p>Dear players: some of you replayed the same Christmas floor until a daily cap told you to stop. The cap was a bad idea and it is gone. Consider this my apology, payable in ice.</p></div></a></div>
+      <!--NEWS:END--></div>
     </div>
   </section>
 
-  <!-- Why it exists: focus, what is live, what is next, what sets it apart (sources: bot v0.79.4 code, roadmap 15/11, HANDOFF) -->
-  <section class="section g2" id="why" aria-labelledby="why-h">
-    <div class="wrap">
-      <div class="group">
-      <div class="section-head">
-        <h2 id="why-h"><span data-i18n="why.h">One game for the whole server, free for everyone.</span> <span class="muted" data-i18n="why.m">Nobody can buy their way to the top.</span></h2>
-      </div>
-      <div class="why-origin">
-        <p class="why-origin__k mono" data-i18n="why.o.k">How it started</p>
-        <div class="why-origin__text">
-          <p data-i18n-html="why.o.1">It began as curiosity: what does it take to build a Discord bot? Playing another card game on Discord gave the answer a purpose. It was missing what mattered most to its future developer, starting with time: nobody can be online for every raid. So The Umbral was built to play on your schedule, with <strong>Auto</strong> battles, teams the bot can build for you and more freedom while you play.</p>
-          <p data-i18n-html="why.o.2">Then came the art. Prompts alone always lost something of each character, so every card starts from the hero's own look and becomes an epic scene from their story, made with AI tools. Since then the game has shipped more than 170 updates and grown to 20 series.</p>
-        </div>
-      </div>
-      </div>
-      <div class="news why">
-        <article class="news-card">
-          <p class="news-card__meta mono"><span data-i18n="why.now.k">Live today</span><span>v0.79.4</span></p>
-          <h3 data-i18n="why.now.h">What the bot has</h3>
-          <ul class="news-card__items">
-            <li data-i18n-html="why.now.1"><strong>207 heroes</strong> from 20 series, R to LR, Ascension up to D5.</li>
-            <li data-i18n-html="why.now.2"><strong>Hunt, Raids, Dungeons</strong> and seasonal event towers.</li>
-            <li data-i18n-html="why.now.3"><strong>Ranked Arena</strong> with evened stats, bans and a bench card.</li>
-            <li data-i18n-html="why.now.4"><strong>Clans</strong> across servers, trades, the Market and the Auction House.</li>
-            <li data-i18n-html="why.now.5"><strong>One account</strong> that follows you to every server.</li>
-          </ul>
-        </article>
-        <article class="news-card">
-          <p class="news-card__meta mono"><span data-i18n="why.next.k">On the road map</span></p>
-          <h3 data-i18n="why.next.h">What comes next</h3>
-          <ul class="news-card__items">
-            <li data-i18n-html="why.next.1"><strong>New series</strong>, and players vote on which ones come next.</li>
-            <li data-i18n-html="why.next.2"><strong>New heroes</strong> for the series already in the game.</li>
-            <li data-i18n-html="why.next.3"><strong>Card XP in the Hunt</strong>, so the cards you fight with grow.</li>
-            <li data-i18n-html="why.next.4"><strong>Class pairs</strong> shown in your team and in the Codex.</li>
-            <li data-i18n-html="why.next.5"><strong>Original bosses</strong> from The Umbral's own world.</li>
-          </ul>
-        </article>
-        <article class="news-card">
-          <p class="news-card__meta mono"><span data-i18n="why.diff.k">Why it plays differently</span></p>
-          <h3 data-i18n="why.diff.h">What sets it apart</h3>
-          <ul class="news-card__items">
-            <li data-i18n-html="why.diff.1"><strong>Free for real:</strong> nothing is for sale, and the Terms say so.</li>
-            <li data-i18n-html="why.diff.2"><strong>Every card has a job</strong> in a mode, not only a slot in a binder.</li>
-            <li data-i18n-html="why.diff.3"><strong>Skill decides the Arena:</strong> stats are evened out, picks and bans win.</li>
-            <li data-i18n-html="why.diff.4"><strong>Played together</strong>, in the chat, with raids and clans.</li>
-            <li data-i18n-html="why.diff.5"><strong>Umbra</strong> hosts every pull, win and loss, and has an opinion on all of them.</li>
-          </ul>
-        </article>
+
+  <!-- FREE: the promise in three lines; the story is on about.html -->
+  <section class="section free" id="free" aria-labelledby="free-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6"><div class="section-head"><h2 id="free-h"><span data-i18n="why.h">One game for the whole server, free for everyone.</span> <span class="muted" data-i18n="why.m">Nobody can buy their way to the top.</span></h2></div></div>
+      <div class="span-5 start-8">
+        <ul class="free__list">
+          <li data-i18n-html="why.diff.1"><strong>Free for real:</strong> nothing is for sale, and the Terms say so.</li>
+          <li data-i18n-html="why.diff.3"><strong>Skill decides the Arena:</strong> stats are evened out, picks and bans win.</li>
+          <li data-i18n-html="why.now.5"><strong>One account</strong> that follows you to every server.</li>
+        </ul>
+        <a class="link" href="about.html" data-i18n="why.o.k">How it started</a>
       </div>
     </div>
   </section>
@@ -519,9 +251,9 @@
           <a class="nav__logo" href="#top">The Umbral</a>
           <p class="footer__lede" data-i18n="foot.lede">An anime card battler played with slash commands on Discord.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3 data-i18n="menu.cards">Cards</h3><ul><li><a href="#roster" data-i18n="menu.roster">Roster</a></li><li><a href="#classes" data-i18n="foot.classes">Classes</a></li><li><a href="#rarity" data-i18n="foot.rarity">Rarity</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="menu.play">Play</h3><ul><li><a href="#modes" data-i18n="nav.modes">Modes</a></li><li><a href="#ren" data-i18n="menu.ren">The secret Raid</a></li><li><a href="#summon" data-i18n="nav.summons">Summons</a></li><li><a href="guide.html" data-i18n="foot.guide">Beginner's guide</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3 data-i18n="menu.cards">Cards</h3><ul><li><a href="heroes.html" data-i18n="menu.roster">Roster</a></li><li><a href="classes.html" data-i18n="foot.classes">Classes</a></li><li><a href="heroes.html#rarity" data-i18n="foot.rarity">Rarity</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="menu.play">Play</h3><ul><li><a href="hunt.html" data-i18n="door.hunt.h">Hunt All the Floors</a></li><li><a href="modes.html" data-i18n="nav.modes">Modes</a></li><li><a href="modes.html#ren" data-i18n="menu.ren">The secret Raid</a></li><li><a href="summon.html" data-i18n="nav.summons">Summons</a></li><li><a href="updates.html" data-i18n="nav.news">Updates</a></li><li><a href="commands.html" data-i18n="foot.cmds">Commands</a></li><li><a href="guide.html" data-i18n="foot.guide">Beginner's guide</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="about.html" data-i18n="foot.about">About the game</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 The Umbral. <span data-i18n="foot.legal">A fan-made game; the characters belong to their creators.</span></span>
@@ -541,11 +273,11 @@
   <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156" data-i18n="cta">Add to Discord</a>
 </nav>
 
-<script src="roster-data.js"></script>
-<script src="i18n.js?v=7"></script>
+<script src="updates-i18n.js"></script>
+<script src="i18n.js?v=9"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js?v=7"></script>
+<script type="module" src="umbral.js?v=9"></script>
 </body>
 </html>
