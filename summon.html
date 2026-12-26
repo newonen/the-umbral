@@ -8,11 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Summon banners and odds">
 <meta property="og:description" content="What each summon in The Umbral costs in Gold, and the odds of an R, SR, UR or LR card in every banner.">
-<meta property="og:image" content="img/share.jpg">
+<meta property="og:site_name" content="The Umbral">
+<meta property="og:url" content="https://newonen.github.io/the-umbral/summon.html">
+<meta property="og:image" content="https://newonen.github.io/the-umbral/img/share/summon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/umbra.webp" type="image/webp">
 <meta name="theme-color" content="#111111">
-<!-- <link rel="canonical" href="https://[the game's domain]/"> -->
+<link rel="canonical" href="https://newonen.github.io/the-umbral/summon.html">
 <meta name="site-kind" content="gaming">
 <meta name="page-type" content="software">
 <link rel="preload" href="fonts/funnel-display-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,8 +42,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=9">
-<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
+<link rel="stylesheet" href="umbral.css?v=12">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -102,7 +105,7 @@
   <section class="section" id="summon" aria-labelledby="summon-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
-        <div class="section-head"><h1 id="summon-h"><span data-i18n="summon.h">Summon banners.</span> <span class="muted" data-i18n="summon.m">Five cards a pull, paid in Gold you earn.</span></h1></div>
+        <div class="section-head"><h1 id="summon-h"><span data-i18n="summon.h">Summon banners.</span></h1><p class="lede" data-i18n="summon.m">Five cards a pull, paid in Gold you earned by playing. These are the odds, so you know what you're walking into.</p></div>
         <ul class="rows">
           <li><span class="rows__name">Daily Multi</span><span class="rows__value" data-i18n="b.daily.v">Free, once a day</span><p data-i18n="b.daily.p">70% R, 25% SR, 4.5% UR, 0.5% LR.</p></li>
           <li><span class="rows__name">Basic Multi</span><span class="rows__value">25,000 Gold</span><p data-i18n="b.basic.p">At least one SR. 60% R, 32% SR, 7% UR, 1% LR.</p></li>
@@ -116,13 +119,14 @@
       </div>
     </div>
   </section>
+<!--NEXT:START--><nav class="next" aria-labelledby="next-h"><div class="wrap"><h2 id="next-h" data-i18n="next.h">Read next</h2><ul><li><a href="heroes.html"><img src="img/doors/heroes.webp" width="720" height="450" alt="" loading="lazy"><div><h3 data-i18n="door.heroes.h">207 heroes from 20 anime series</h3><p data-i18n="door.heroes.p">Look up a hero to see their class, their element and their main skill, with the art of every card frame.</p></div></a></li><li><a href="guide.html"><img src="img/doors/guide.webp" width="720" height="450" alt="" loading="lazy"><div><h3 data-i18n="door.guide.h">New here?</h3><p data-i18n="door.guide.p">Add the bot, open your Welcome Pack, build a team and reach your first Raid. The guide takes it one step at a time.</p></div></a></li></ul></div></nav><!--NEXT:END-->
 </main>
 
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">Free to add. Type /start to meet Umbra and open your Welcome Pack.</p></div>
+        <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">It's free. Type /start once it's in, meet Umbra and open your Welcome Pack.</p></div>
         <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Umbral</p>
@@ -135,7 +139,7 @@
         </div>
         <div class="span-2 start-7 footer__col"><h3 data-i18n="menu.cards">Cards</h3><ul><li><a href="heroes.html" data-i18n="menu.roster">Roster</a></li><li><a href="classes.html" data-i18n="foot.classes">Classes</a></li><li><a href="heroes.html#rarity" data-i18n="foot.rarity">Rarity</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-i18n="menu.play">Play</h3><ul><li><a href="hunt.html" data-i18n="door.hunt.h">Hunt All the Floors</a></li><li><a href="modes.html" data-i18n="nav.modes">Modes</a></li><li><a href="modes.html#ren" data-i18n="menu.ren">The secret Raid</a></li><li><a href="summon.html" data-i18n="nav.summons">Summons</a></li><li><a href="updates.html" data-i18n="nav.news">Updates</a></li><li><a href="commands.html" data-i18n="foot.cmds">Commands</a></li><li><a href="guide.html" data-i18n="foot.guide">Beginner's guide</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="about.html" data-i18n="foot.about">About the game</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="https://top.gg/bot/1566791307459035156" data-i18n="foot.vote">Vote on top.gg</a></li><li><a href="about.html" data-i18n="foot.about">About the game</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 The Umbral. <span data-i18n="foot.legal">A fan-made game; the characters belong to their creators.</span></span>
@@ -151,9 +155,10 @@
   </div>
 </footer>
 <script src="topics-i18n.js"></script>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=12"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="umbral.js?v=9"></script>
+<script type="module" src="umbral.js?v=12"></script>
+<script type="module" src="hover.js"></script>
 </body>
 </html>

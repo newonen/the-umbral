@@ -8,11 +8,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Umbral: anime card battles on Discord">
 <meta property="og:description" content="Summon, ascend and raid with anime cards, right inside your server.">
-<meta property="og:image" content="img/share.jpg">
+<meta property="og:site_name" content="The Umbral">
+<meta property="og:url" content="https://newonen.github.io/the-umbral/">
+<meta property="og:image" content="https://newonen.github.io/the-umbral/img/share/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/umbra.webp" type="image/webp">
 <meta name="theme-color" content="#111111">
-<!-- <link rel="canonical" href="https://[the game's domain]/"> -->
+<link rel="canonical" href="https://newonen.github.io/the-umbral/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "The Umbral", "url": "https://newonen.github.io/the-umbral/", "image": "https://newonen.github.io/the-umbral/img/share/index.jpg", "description": "A free anime card battler played with slash commands on Discord.", "applicationCategory": "GameApplication", "genre": ["Card game", "Role-playing game"], "gamePlatform": "Discord", "operatingSystem": "Discord", "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"], "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://top.gg/bot/1566791307459035156", "https://discord.gg/sQDGqMUbPa"]}</script>
 <meta name="site-kind" content="gaming">
 <meta name="page-type" content="software">
 <link rel="preload" href="fonts/funnel-display-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,13 +43,12 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=9">
-<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt" href="?lang=pt"><link rel="alternate" hreflang="it" href="?lang=it"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ru" href="?lang=ru">
+<link rel="stylesheet" href="umbral.css?v=12">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
-<body>
+<body data-page="home">
 <!-- type: software (site-kind gaming)
      deal: hero photo (data-box none, calm left, the game's own key art), nav mega, close word, footer dark,
      rhythm dark-band, buttons block, mark wordmark, grounds none
@@ -113,9 +117,9 @@
     <img class="hero__bg" src="img/hero.webp" srcset="img/hero-1200.webp 1200w, img/hero.webp 2400w" sizes="(max-width: 767px) 165vw, 100vw" width="2400" height="1350" alt="Umbra under a cracked crown, with Ryomen Sukuna grinning behind her" data-i18n-alt="hero.alt" style="--ly-pos: 72% 30%; --ly-pos-phone: 70% 20%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <a class="hero-pill" href="updates.html"><!--PILL:START--><span class="hero-pill__v mono">v0.81</span><span>Eye Contact</span><!--PILL:END--></a>
+        <a class="hero-news" href="updates.html"><!--PILL:START--><span class="hero-news__v mono">v0.81</span><span>Eye Contact</span><!--PILL:END--></a>
         <h1 id="hero-h" data-i18n="hero.h1">The Umbral: anime card battles</h1>
-        <p class="hero__lead" data-i18n="hero.lead">Live on Discord now. Type /start for ten free cards with one LR, then build a team of three and climb 324 Hunt floors.</p>
+        <p class="hero__lead" data-i18n="hero.lead">Type /start and ten cards are yours, one of them an LR. Pick three, send them into the Hunt and see how many of its 324 floors you survive. It all happens in your Discord chat.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="heroes.html" data-i18n="hero.cta2">Meet the roster</a>
@@ -124,7 +128,7 @@
       <dl class="hero__facts">
         <div><dt data-i18n="fact.heroes">Heroes</dt><dd>207</dd></div>
         <div><dt data-i18n="fact.series">Series</dt><dd>20</dd></div>
-        <div><dt data-i18n="fact.classes">Classes</dt><dd>6</dd></div>
+        <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="fact.price.v">Free</dd></div>
         <div><dt data-i18n="fact.raids">Raids</dt><dd data-i18n="fact.raids.v">Up to 4 players</dd></div>
       </dl>
     </div></div>
@@ -150,12 +154,12 @@
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="play-h"><span data-i18n="play.h">Every fight plays out in your Discord chat.</span> <span class="muted" data-i18n="play.m">No app, no download: a slash command and the board appears.</span></h2>
+          <h2 id="play-h"><span data-i18n="play.h">A fight starts with one command.</span></h2><p class="lede" data-i18n="play.m">You type it and the board appears right there in the chat, with your cards on one side and trouble on the other. There is nothing to download.</p>
         </div>
         <div class="play-tabs" role="group" aria-label="Modes">
-          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="true" data-play="hunt"><span class="play-tab__cmd mono">/hunt</span><span class="play-tab__txt" data-i18n="play.hunt">Fight your current floor for Gold and XP.</span></button>
-          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="false" data-play="raid"><span class="play-tab__cmd mono">/raid spawn</span><span class="play-tab__txt" data-i18n="play.raid">Open a boss for up to four players.</span></button>
-          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="false" data-play="arena"><span class="play-tab__cmd mono">/arena fight</span><span class="play-tab__txt" data-i18n="play.arena">Challenge another player's five-card team.</span></button>
+          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="true" data-play="hunt"><span class="play-tab__cmd mono">/hunt</span><span class="play-tab__txt" data-i18n="play.hunt">Take three cards up the Hunt, one floor at a time, for Gold and XP.</span></button>
+          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="false" data-play="raid"><span class="play-tab__cmd mono">/raid spawn</span><span class="play-tab__txt" data-i18n="play.raid">Open a boss with millions of HP and call up to three friends.</span></button>
+          <button type="button" class="play-tab" aria-controls="play-panel" aria-pressed="false" data-play="arena"><span class="play-tab__cmd mono">/arena fight</span><span class="play-tab__txt" data-i18n="play.arena">Bring five cards, lose one to a ban and win with three of the rest.</span></button>
         </div>
       </div>
       <div class="span-5 start-8">
@@ -192,14 +196,14 @@
   <!-- DOORS: the home only introduces the game; each door opens the page with the detail -->
   <section class="section doors-section" id="explore" aria-labelledby="explore-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="explore-h"><span data-i18n="door.h">Every part of the game has its own page.</span> <span class="muted" data-i18n="door.m">Open the one you came for.</span></h2></div>
+      <div class="section-head section-head--row"><div><h2 id="explore-h"><span data-i18n="door.h">Where do you want to start?</span></h2><p class="lede" data-i18n="door.m">Each part of the game has its own page, with the numbers, the odds and the bosses. Umbra has an opinion on all of them.</p></div><p class="umbra-says" data-umbra="doors" lang="en"><img src="img/umbra/umbra_smirk.webp" width="96" height="96" alt="Umbra" loading="lazy"><span data-says>Six doors. I already know which one you need.</span></p></div>
       <div class="doors">
-        <a class="door" href="hunt.html"><img src="img/doors/hunt.webp" width="720" height="450" alt="Veldora Tempest above a storm" loading="lazy"><div class="door__text"><h3 data-i18n="door.hunt.h">Hunt All the Floors</h3><p data-i18n="door.hunt.p">18 areas and 324 floors: every boss, its level and what to bring.</p><span class="link" data-i18n="door.hunt.c">See every floor</span></div></a>
-        <a class="door" href="heroes.html"><img src="img/doors/heroes.webp" width="720" height="450" alt="Monkey D. Luffy in Gear 5" loading="lazy"><div class="door__text"><h3 data-i18n="door.heroes.h">207 heroes from 20 anime series</h3><p data-i18n="door.heroes.p">Find a hero, see their class, element and main skill, and every card frame.</p><span class="link" data-i18n="door.heroes.c">Meet the heroes</span></div></a>
-        <a class="door" href="classes.html"><img src="img/doors/classes.webp" width="720" height="450" alt="Ichigo Kurosaki with his sword drawn" loading="lazy"><div class="door__text"><h3 data-i18n="door.classes.h">Classes and elements</h3><p data-i18n="door.classes.p">Who your cards aim at, which pairs they form and what beats what.</p><span class="link" data-i18n="door.classes.c">Learn the matchups</span></div></a>
-        <a class="door" href="modes.html"><img src="img/doors/modes.webp" width="720" height="450" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy"><div class="door__text"><h3 data-i18n="door.modes.h">Raids, Dungeons and the Arena</h3><p data-i18n="door.modes.p">Bosses for four players, event rooms, ranked fights and one secret Raid.</p><span class="link" data-i18n="door.modes.c">See the modes</span></div></a>
-        <a class="door" href="summon.html"><img src="img/doors/summon.webp" width="720" height="450" alt="Satoru Gojo raising two fingers" loading="lazy"><div class="door__text"><h3 data-i18n="door.summon.h">Summon banners</h3><p data-i18n="door.summon.p">What each pull costs in Gold and the odds of an LR.</p><span class="link" data-i18n="door.summon.c">Check the odds</span></div></a>
-        <a class="door" href="guide.html"><img src="img/doors/guide.webp" width="720" height="450" alt="Umbra, the host of the game" loading="lazy"><div class="door__text"><h3 data-i18n="door.guide.h">New here?</h3><p data-i18n="door.guide.p">From adding the bot to your first Raid, one step at a time.</p><span class="link" data-i18n="door.guide.c">Read the guide</span></div></a>
+        <a class="door door--lead" href="hunt.html"><img src="img/doors/hunt-lead.webp" width="900" height="630" alt="Veldora Tempest above a storm" loading="lazy"><div class="door__text"><h3 data-i18n="door.hunt.h">Hunt All the Floors</h3><p data-i18n="door.hunt.p">18 areas, 324 floors and a boss waiting on every third one. See who they are, how strong they get and which element to bring.</p><span class="link" data-i18n="door.hunt.c">See every floor</span></div></a>
+        <a class="door" href="heroes.html"><img src="img/doors/heroes.webp" width="720" height="450" alt="Monkey D. Luffy in Gear 5" loading="lazy"><div class="door__text"><h3 data-i18n="door.heroes.h">207 heroes from 20 anime series</h3><p data-i18n="door.heroes.p">Look up a hero to see their class, their element and their main skill, with the art of every card frame.</p><span class="link" data-i18n="door.heroes.c">Meet the heroes</span></div></a>
+        <a class="door" href="classes.html"><img src="img/doors/classes.webp" width="720" height="450" alt="Ichigo Kurosaki with his sword drawn" loading="lazy"><div class="door__text"><h3 data-i18n="door.classes.h">Classes and elements</h3><p data-i18n="door.classes.p">Some cards hunt healers, others break Tanks. Learn who yours go for, which pairs help each other and which element wins.</p><span class="link" data-i18n="door.classes.c">Learn the matchups</span></div></a>
+        <a class="door" href="modes.html"><img src="img/doors/modes.webp" width="720" height="450" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy"><div class="door__text"><h3 data-i18n="door.modes.h">Raids, Dungeons and the Arena</h3><p data-i18n="door.modes.p">Take down a boss with three friends, run an event Dungeon or climb the ranked Arena. Past the hardest Raid there is one more, and it's a secret.</p><span class="link" data-i18n="door.modes.c">See the modes</span></div></a>
+        <a class="door" href="summon.html"><img src="img/doors/summon.webp" width="720" height="450" alt="Satoru Gojo raising two fingers" loading="lazy"><div class="door__text"><h3 data-i18n="door.summon.h">Summon banners</h3><p data-i18n="door.summon.p">What every pull costs in Gold, and your real chance of an LR before you spend it.</p><span class="link" data-i18n="door.summon.c">Check the odds</span></div></a>
+        <a class="door" href="guide.html"><img src="img/doors/guide.webp" width="720" height="450" alt="Umbra, the host of the game" loading="lazy"><div class="door__text"><h3 data-i18n="door.guide.h">New here?</h3><p data-i18n="door.guide.p">Add the bot, open your Welcome Pack, build a team and reach your first Raid. The guide takes it one step at a time.</p><span class="link" data-i18n="door.guide.c">Read the guide</span></div></a>
       </div>
     </div>
   </section>
@@ -208,7 +212,7 @@
   <section class="section" id="news" aria-labelledby="news-h">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <div><h2 id="news-h"><span data-i18n="news.h">Patch notes, in Umbra's words.</span> <span class="muted" data-i18n="news.m">The game updates every few days.</span></h2></div>
+        <div><h2 id="news-h"><span data-i18n="news.h">Patch notes, in Umbra's words.</span></h2><p class="lede" data-i18n="news.m">The game changes every few days. She writes down what happened, and usually whose fault it was.</p></div>
         <a class="link" href="updates.html" data-i18n="news.all">Read every update</a>
       </div>
       <div class="up-home"><!--NEWS:START-->
@@ -222,14 +226,14 @@
   <!-- FREE: the promise in three lines; the story is on about.html -->
   <section class="section free" id="free" aria-labelledby="free-h">
     <div class="wrap grid grid--top">
-      <div class="span-6"><div class="section-head"><h2 id="free-h"><span data-i18n="why.h">One game for the whole server, free for everyone.</span> <span class="muted" data-i18n="why.m">Nobody can buy their way to the top.</span></h2></div></div>
+      <div class="span-6"><div class="section-head"><h2 id="free-h"><span data-i18n="why.h">One game for the whole server, free for everyone.</span></h2><p class="lede" data-i18n="why.m">Nothing is for sale, so nobody can buy their way past you.</p></div></div>
       <div class="span-5 start-8">
         <ul class="free__list">
-          <li data-i18n-html="why.diff.1"><strong>Free for real:</strong> nothing is for sale, and the Terms say so.</li>
-          <li data-i18n-html="why.diff.3"><strong>Skill decides the Arena:</strong> stats are evened out, picks and bans win.</li>
-          <li data-i18n-html="why.now.5"><strong>One account</strong> that follows you to every server.</li>
+          <li data-i18n-html="why.diff.1"><strong>Free means free.</strong> There are no paid packs and no premium currency, and the Terms say so.</li>
+          <li data-i18n-html="why.diff.3"><strong>The Arena is a fair fight.</strong> Stats are evened out, so your picks and bans decide who wins.</li>
+          <li data-i18n-html="why.now.5"><strong>Your account travels.</strong> Cards, Gold and teams follow you to every server that has the bot.</li>
         </ul>
-        <a class="link" href="about.html" data-i18n="why.o.k">How it started</a>
+        <a class="link" href="about.html#faq" data-i18n="free.faq">Questions before you add it</a>
       </div>
     </div>
   </section>
@@ -240,7 +244,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">Free to add. Type /start to meet Umbra and open your Welcome Pack.</p></div>
+        <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">It's free. Type /start once it's in, meet Umbra and open your Welcome Pack.</p></div>
         <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Umbral</p>
@@ -253,7 +257,7 @@
         </div>
         <div class="span-2 start-7 footer__col"><h3 data-i18n="menu.cards">Cards</h3><ul><li><a href="heroes.html" data-i18n="menu.roster">Roster</a></li><li><a href="classes.html" data-i18n="foot.classes">Classes</a></li><li><a href="heroes.html#rarity" data-i18n="foot.rarity">Rarity</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-i18n="menu.play">Play</h3><ul><li><a href="hunt.html" data-i18n="door.hunt.h">Hunt All the Floors</a></li><li><a href="modes.html" data-i18n="nav.modes">Modes</a></li><li><a href="modes.html#ren" data-i18n="menu.ren">The secret Raid</a></li><li><a href="summon.html" data-i18n="nav.summons">Summons</a></li><li><a href="updates.html" data-i18n="nav.news">Updates</a></li><li><a href="commands.html" data-i18n="foot.cmds">Commands</a></li><li><a href="guide.html" data-i18n="foot.guide">Beginner's guide</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="about.html" data-i18n="foot.about">About the game</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="foot.community">Community</h3><ul><li><a href="https://discord.gg/sQDGqMUbPa" data-i18n="foot.support">Support server</a></li><li><a href="https://top.gg/bot/1566791307459035156" data-i18n="foot.vote">Vote on top.gg</a></li><li><a href="about.html" data-i18n="foot.about">About the game</a></li><li><a href="https://newonen.github.io/the-umbral/terms.html" data-i18n="foot.terms">Terms</a></li><li><a href="https://newonen.github.io/the-umbral/privacy.html" data-i18n="foot.privacy">Privacy</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 The Umbral. <span data-i18n="foot.legal">A fan-made game; the characters belong to their creators.</span></span>
@@ -274,10 +278,11 @@
 </nav>
 
 <script src="updates-i18n.js"></script>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=12"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="umbral.js?v=9"></script>
+<script type="module" src="umbral.js?v=12"></script>
+<script type="module" src="hover.js"></script>
 </body>
 </html>
