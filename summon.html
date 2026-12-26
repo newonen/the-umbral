@@ -42,7 +42,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=13">
+<link rel="stylesheet" href="umbral.css?v=14">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -119,7 +119,9 @@
       <div class="span-7 start-6 sim" data-sim>
         <div class="sim__table">
           <img class="sim__bg" src="img/summon.webp" width="900" height="1350" alt="" loading="lazy">
+          <span class="sim__dark" data-dark></span>
           <ol class="sim__cards" data-cards></ol>
+          <button class="foil" type="button" tabindex="-1" aria-hidden="true" data-foil><span class="foil__body"><img src="img/char/sasuke_uchiha.webp" width="600" height="900" alt="" data-foil-art><b data-foil-name>Basic Multi</b></span><span class="foil__top"></span></button>
         </div>
         <div class="sim__do">
           <button class="btn btn--primary" type="button" data-open>Open Basic Multi</button>
@@ -145,12 +147,11 @@
 
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">It's free. Type /start once it's in, meet Umbra and open your Welcome Pack.</p></div>
         <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">Umbral</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -177,11 +178,11 @@
   </div>
 </footer>
 <script src="topics-i18n.js"></script>
-<script src="i18n.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="umbral.js?v=13"></script>
-<script type="module" src="hover.js?v=13"></script>
-<script type="module" src="summon.js?v=13"></script>
+<script type="module" src="umbral.js?v=14"></script>
+<script type="module" src="hover.js?v=14"></script>
+<script type="module" src="summon.js?v=14"></script>
 </body>
 </html>

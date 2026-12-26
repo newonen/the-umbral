@@ -40,7 +40,7 @@ function initRoster() {
     seriesEl.textContent = c.s;
     elImg.src = `img/el/${c.e}.webp`;
     const bits = [t(`e.${c.e}`), c.c, c.t ? `${t('js.tier')} ${c.t}` : '', c.lr ? 'R → LR' : 'R → UR'].filter(Boolean);
-    metaEl.textContent = bits.join(' · ');
+    metaEl.textContent = bits.join(', ');
     skillEl.textContent = c.k ? `${t('js.skill')}: ${c.k}` : '';
     grid.querySelectorAll('.roster__pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slug === c.id)));
   };
@@ -65,7 +65,7 @@ function initRoster() {
       li.append(b);
       return li;
     }));
-    current.textContent = `${series} · ${list.length}`;
+    current.textContent = `${series} (${list.length})`;
     wall.querySelectorAll('.series-card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.series === series)));
     show(list.find((c) => c.id === 'satoru_gojo') || list.find((c) => c.lr) || list[0]);
   };
