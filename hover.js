@@ -20,6 +20,7 @@ const GROUPS = [
   ['.doors', '.door'],
   ['.up-home', '.up-lead, .up-side'],
   ['.next ul', 'a'],
+  ['.week-cards', 'a'],
 ];
 /** The colour each page's art gives the light. */
 const ART = {
@@ -169,7 +170,7 @@ function aside(box) {
   const first = [face.getAttribute('src'), text.textContent];
   let now = first[1], turn = 0;
   return async (key) => {
-    const line = SAYS[key];
+    const line = Array.isArray(key) ? key : SAYS[key];
     const [src, words] = line ? [`img/umbra/umbra_${line[0]}.webp`, line[1]] : first;
     if (words === now) return;
     now = words;
@@ -203,6 +204,13 @@ if (doors && doorSays) {
   doors.addEventListener('pointerover', tell);
   doors.addEventListener('focusin', tell);
   doors.addEventListener('pointerleave', () => { back = setTimeout(say, 600); });
+}
+
+// summon.js sends her a line of its own for every pack
+const packSays = document.querySelector('[data-umbra="summon"]');
+if (packSays) {
+  const say = aside(packSays);
+  document.addEventListener('umbral:says', ({ detail: line }) => say(line));
 }
 
 // hunt-tower.js says which floor is open, from the tower or from the list
