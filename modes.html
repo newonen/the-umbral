@@ -42,7 +42,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="umbral.css?v=13">
+<link rel="stylesheet" href="umbral.css?v=14">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -109,25 +109,25 @@
         <article class="tile tile--hunt">
           <img width="900" height="1350" class="tile__bg" src="img/hunt.webp" alt="Veldora Tempest above a storm" loading="lazy">
           <div class="tile__body">
-            <p class="t-label mono">/hunt · 5 stamina</p>
+            <p class="t-label"><span class="mono">/hunt</span><span>5 stamina</span></p>
             <h3 data-i18n="mode.hunt.h">Climb the Hunt</h3>
             <p data-i18n="mode.hunt.p">18 areas and 324 floors, from Cursed Shibuya to the Northern Plateau.</p>
-            <div class="frag frag--floor" aria-hidden="true"><div class="frag__row"><span class="mono">Cursed Shibuya</span><span class="mono">7 / 18</span></div><div class="bar"><span style="--v:.39"></span></div></div>
+            <div class="frag frag--floor" aria-hidden="true"><div class="frag__row"><span>Cursed Shibuya</span><span>7 / 18</span></div><div class="bar"><span style="--v:.39"></span></div></div>
           </div>
         </article>
         <article class="tile tile--raid">
           <img width="900" height="1350" class="tile__bg" src="img/raid.webp" alt="Ryomen Sukuna in front of a burning shrine" loading="lazy">
           <div class="tile__body">
-            <p class="t-label mono">/raid spawn · 4 players</p>
+            <p class="t-label"><span class="mono">/raid spawn</span><span>4 players</span></p>
             <h3 data-i18n="mode.raid.h">Raid a boss together</h3>
             <p data-i18n="mode.raid.p">Open a lobby, call up to three friends and pick Easy, Hard or Impossible.</p>
-            <div class="frag" aria-hidden="true"><div class="frag__row"><span class="party"><img src="img/char/yuji_itadori_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/megumi_fushiguro_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/nobara_kugisaki_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/satoru_gojo_t.webp" width="120" height="180" loading="lazy" alt=""></span><span class="mono">Boss HP 62%</span></div><div class="bar bar--hp"><span style="--v:.62"></span></div></div>
+            <div class="frag" aria-hidden="true"><div class="frag__row"><span class="party"><img src="img/char/yuji_itadori_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/megumi_fushiguro_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/nobara_kugisaki_t.webp" width="120" height="180" loading="lazy" alt=""><img src="img/char/satoru_gojo_t.webp" width="120" height="180" loading="lazy" alt=""></span><span>Boss HP 62%</span></div><div class="bar bar--hp"><span style="--v:.62"></span></div></div>
           </div>
         </article>
         <article class="tile tile--arena">
           <img width="600" height="900" class="tile__bg" src="img/char/ainz_ooal_gown.webp" alt="Ainz Ooal Gown on his throne" loading="lazy">
           <div class="tile__body">
-            <p class="t-label mono">/arena fight · 5 tickets</p>
+            <p class="t-label"><span class="mono">/arena fight</span><span>5 tickets</span></p>
             <h3 data-i18n="mode.arena.h">Climb the Ranked Arena</h3>
             <p data-i18n="mode.arena.p">Five cards, one ban each side, three fight. Bronze to Champion every 28 days.</p>
             <ol class="ladder-mini" aria-hidden="true"><li>Bronze</li><li>Silver</li><li class="is-on">Gold</li><li>Platinum</li><li>Diamond</li><li>Champion</li></ol>
@@ -136,10 +136,10 @@
         <article class="tile tile--dungeon">
           <img width="900" height="1350" class="tile__bg" src="img/dungeon.webp" alt="Aurora under purple lightning" loading="lazy">
           <div class="tile__body">
-            <p class="t-label mono">/dungeon enter · events</p>
+            <p class="t-label"><span class="mono">/dungeon enter</span><span>events</span></p>
             <h3 data-i18n="mode.dungeon.h">Run an event Dungeon</h3>
             <p data-i18n="mode.dungeon.p">Rooms in a row with no healing between. Trade the fragments for rare skins.</p>
-            <div class="frag" aria-hidden="true"><div class="frag__row"><span class="mono">Christmas Tower</span><span class="mono">43 / 100</span></div><ol class="rooms"><li class="is-done"></li><li class="is-done"></li><li class="is-on"></li><li></li><li class="is-boss"></li></ol></div>
+            <div class="frag" aria-hidden="true"><div class="frag__row"><span>Christmas Tower</span><span>43 / 100</span></div><ol class="rooms"><li class="is-done"></li><li class="is-done"></li><li class="is-on"></li><li></li><li class="is-boss"></li></ol></div>
           </div>
         </article>
       </div>
@@ -149,7 +149,6 @@
   <section class="section statement" id="ren" data-moment="word-highlight" aria-label="The secret Raid">
     <div class="wrap grid grid--middle">
       <div class="span-7">
-        <p class="t-label" data-i18n="ren.label">The secret Raid</p>
         <p class="mo-wh__text" data-i18n-html="ren.text">Past the Impossible Raid waits Ren, the Fractured Soul, an LR no banner sells. Bring Sukuna, Rimuru or Shadow beside him and he takes their form: Ruin, Evolution or Shadow. Bring two and <strong>the resonance breaks</strong>.</p>
       </div>
       <div class="span-4 start-9">
@@ -162,12 +161,11 @@
 
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h" data-i18n="close.h">Add The Umbral to your server</h2><p class="t-lead" data-i18n="close.p">It's free. Type /start once it's in, meet Umbra and open your Welcome Pack.</p></div>
         <a class="btn btn--primary" href="https://discord.com/oauth2/authorize?client_id=1566791307459035156"><span data-i18n="cta">Add to Discord</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">Umbral</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -194,10 +192,10 @@
   </div>
 </footer>
 <script src="topics-i18n.js"></script>
-<script src="i18n.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="umbral.js?v=13"></script>
-<script type="module" src="hover.js?v=13"></script>
+<script type="module" src="umbral.js?v=14"></script>
+<script type="module" src="hover.js?v=14"></script>
 </body>
 </html>

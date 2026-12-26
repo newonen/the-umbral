@@ -1,6 +1,8 @@
 /**
  * The summon table on summon.html: pick a pack, open it, see what the bot would have given you.
  * Rates and heroes: packs-data.js (made from the bot). The draw: summon-sim.js. Umbra's lines go to hover.js.
+ * The opening is one GSAP timeline: the pack shakes, tears, deals its cards face down and turns them, the LR last.
+ * A click while it plays jumps to the end. With reduced motion, or if GSAP does not load, the cards just appear.
  */
 import data from './packs-data.js';
 import { openPack, RARITIES } from './summon-sim.js';
@@ -8,12 +10,11 @@ import { openPack, RARITIES } from './summon-sim.js';
 const table = document.querySelector('[data-sim]');
 const t = window.UMBRAL_T, lang = window.UMBRAL_LANG || 'en';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FLIP_GAP = calm ? 60 : 130;     // ms between one card and the next
 const WAIT_FOR_ART = 2500;            // a slow line never holds the pack longer than this
 const PACK_LIMIT = 5000;              // the hunt for an LR gives up here
 
 const $ = (name) => table.querySelector(`[data-${name}]`);
-const cards = $('cards'), openButton = $('open'), untilButton = $('until'), heard = $('heard');
+const cards = $('cards'), foil = $('foil'), dark = $('dark'), openButton = $('open'), untilButton = $('until'), heard = $('heard');
 const number = (n) => n.toLocaleString(lang);
 const percent = (n) => n.toLocaleString(lang, { style: 'percent', maximumFractionDigits: 1 });
 
@@ -72,64 +73,150 @@ function count(pack) {
 
 /* ---------------------------------------------------------------- the cards */
 
+const FOIL_ART = { daily: 'monkey_d_luffy', basic: 'sasuke_uchiha', premium: 'satoru_gojo', lr: 'ryomen_sukuna', common: 'megumi_fushiguro' };
+const SPARKS = 16;
+const USED_TO_IT = 3;                 // after this many packs the opening runs faster
 const src = (c) => `img/pulls/${c.hero.id}_${c.rarity.toLowerCase()}.webp`;
 const pause = (ms) => new Promise((done) => { setTimeout(done, ms); });
+// a plain script: GSAP's file sets window.gsap and cannot run as a module
+const gsapReady = calm ? Promise.resolve(null) : new Promise((done) => {
+  const tag = document.createElement('script');
+  tag.src = 'vendor/gsap.min.js';
+  tag.onload = () => done(window.gsap ?? null);
+  tag.onerror = () => { console.warn('GSAP did not load: the cards appear without the opening'); done(null); };
+  document.head.append(tag);
+});
 
-function back() {
-  const li = document.createElement('li');
-  li.className = 'sim-card';
-  li.innerHTML = '<span class="sim-card__in"><span class="sim-card__back"></span></span>';
-  return li;
+function lay(faces) {
+  cards.replaceChildren(...faces.map(({ rarity }) => {
+    const li = document.createElement('li');
+    li.className = 'sim-card';
+    if (rarity) li.dataset.rarity = rarity;
+    li.innerHTML = '<span class="sim-card__in"><span class="sim-card__back"></span></span>';
+    return li;
+  }));
 }
-const lay = (n) => cards.replaceChildren(...Array.from({ length: n }, back));
+/** A sealed pack on the table; the cards keep their room so nothing below moves. */
+function seal(pack) {
+  lay(Array.from({ length: data.size }, () => ({})));
+  table.dataset.state = 'sealed';
+  foil.dataset.pack = pack.id;
+  $('foil-name').textContent = pack.name;
+  $('foil-art').src = `img/char/${FOIL_ART[pack.id]}.webp`;
+  foil.hidden = false;
+}
 
-let turn = 0;
+let turn = 0, playing = null, opened = 0;
+function stop(gsap) {
+  playing?.kill();
+  playing = null;
+  gsap?.set([foil, ...foil.children, dark], { clearProps: 'transform,opacity,visibility' });
+}
+
+function appear(faces) {
+  foil.hidden = true;
+  table.dataset.state = 'open';
+  [...cards.children].forEach((li, i) => { li.firstElementChild.append(faces[i]); li.classList.add('is-open'); });
+}
+
+function opening(gsap, pull, faces, wasOpen, done) {
+  const lis = [...cards.children], insides = lis.map((li) => li.firstElementChild);
+  const home = foil.getBoundingClientRect(), cx = home.left + home.width / 2, cy = home.top + home.height / 2;
+  const from = lis.map((li) => { const r = li.getBoundingClientRect(); return { x: cx - r.left - r.width / 2, y: cy - r.top - r.height / 2 }; });
+  insides.forEach((el, i) => el.append(faces[i]));
+  gsap.set(insides, { transformPerspective: 900 });
+  gsap.set(lis, { autoAlpha: 0 });
+  table.dataset.state = 'open';
+  const [body, top] = foil.children;
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: done });
+  if (wasOpen) tl.from(foil, { y: -420, rotation: -9, duration: 0.42 });
+  tl.to(foil, { keyframes: { x: [0, -5, 6, -7, 7, -4, 0], rotation: [0, -1.4, 1.6, -2, 2, -1, 0] }, duration: 0.5, ease: 'none' })
+    .to(top, { x: 150, y: -70, rotation: 38, autoAlpha: 0, duration: 0.42 }, 'tear')
+    .to(foil, { scale: 1.06, duration: 0.16 }, 'tear')
+    .fromTo(lis, { x: (i) => from[i].x, y: (i) => from[i].y, scale: 0.7, rotation: 0 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.55, stagger: 0.06 }, 'tear+=0.16')
+    .to(lis, { autoAlpha: 1, duration: 0.01, stagger: 0.06 }, 'tear+=0.16')
+    .to(foil, { y: 190, rotation: 5, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, 'tear+=0.36')
+    .set(foil, { display: 'none' });
+  const turnOver = (i, at) => tl.to(insides[i], { rotationY: 180, duration: 0.5, ease: 'power2.inOut' }, at)
+    .call(() => lis[i].classList.add('is-open'), null, '<0.25');
+  tl.addLabel('turn', '>-0.1');
+  pull.map((c, i) => i).filter((i) => pull[i].rarity !== 'LR').forEach((i, n) => turnOver(i, `turn+=${n * 0.17}`));
+  pull.forEach((c, i) => {
+    if (c.rarity !== 'LR') return;
+    const sparks = Array.from({ length: SPARKS }, () => lis[i].appendChild(document.createElement('i')));
+    tl.to(dark, { opacity: 1, duration: 0.35 }, '>-0.1')
+      .to(lis[i], { scale: 1.14, duration: 0.5, ease: 'power2.inOut' }, '<');
+    turnOver(i, '>-0.05');
+    tl.fromTo(sparks, { x: 0, y: 0, opacity: 1, scale: 1 }, {
+      x: (n) => Math.cos((n / SPARKS) * Math.PI * 2) * gsap.utils.random(90, 170),
+      y: (n) => Math.sin((n / SPARKS) * Math.PI * 2) * gsap.utils.random(110, 200),
+      rotation: 'random(-180, 180)', opacity: 0, scale: 0.4, duration: 0.8, immediateRender: false, // or they would give the LR away
+    }, '<')
+      .to(lis[i], { scale: 1, duration: 0.45 }, '<0.35')
+      .to(dark, { opacity: 0, duration: 0.45 }, '<');
+  });
+  return tl.timeScale(opened > USED_TO_IT ? 1.6 : 1);
+}
+
 async function show(pack, pull, line) {
-  const mine = ++turn;
-  lay(pull.length);
+  const mine = ++turn, wasOpen = table.dataset.state === 'open';
   heard.textContent = '';
-  const arts = pull.map((c) => {
+  const faces = pull.map((c) => {
     const img = new Image(300, 450);
     img.className = 'sim-card__face';
     img.alt = `${c.hero.n}, ${c.rarity}`;
     img.src = src(c);
     return img;
   });
-  await Promise.race([Promise.allSettled(arts.map((a) => a.decode())), pause(WAIT_FOR_ART)]);
-  for (const [i, li] of [...cards.children].entries()) {
-    if (mine !== turn) return;
-    li.dataset.rarity = pull[i].rarity;
-    li.firstElementChild.append(arts[i]);
-    void li.offsetWidth;                // the face is in place before the card turns
-    li.classList.add('is-open');
-    await pause(FLIP_GAP);
-  }
+  const [gsap] = await Promise.all([gsapReady, Promise.race([Promise.allSettled(faces.map((f) => f.decode())), pause(WAIT_FOR_ART)])]);
   if (mine !== turn) return;
-  count(pack);
-  heard.textContent = pull.map((c) => `${c.hero.n}, ${c.rarity}`).join('. ');
-  speak(line);
+  stop(gsap);
+  seal(pack);
+  lay(pull);
+  opened += 1;
+  const done = () => {
+    playing = null;
+    foil.hidden = true;
+    if (gsap) { stop(gsap); gsap.set(foil, { clearProps: 'all' }); }
+    count(pack);
+    heard.textContent = pull.map((c) => `${c.hero.n}, ${c.rarity}`).join('. ');
+    speak(line);
+  };
+  if (gsap) playing = opening(gsap, pull, faces, wasOpen, done);
+  else { appear(faces); done(); }
 }
 
-function pick() {
-  turn += 1;
-  const pack = chosen();
-  openButton.textContent = t('sim.open', { p: pack.name });
-  $('gold').parentElement.hidden = !pack.cost;
-  lay(data.size);
-  heard.textContent = '';
-  count(pack);
-}
-
-openButton.addEventListener('click', () => {
-  const pack = chosen(), pull = draw(pack);
-  show(pack, pull, comment(pull));
-});
-untilButton.addEventListener('click', () => {
+let waiting = false;
+async function open(untilLR) {
+  if (playing) { playing.progress(1); return; }
+  if (waiting) return;
+  waiting = true;
   const pack = chosen();
   let pull, packs = 0;
-  do { pull = draw(pack); packs += 1; } while (packs < PACK_LIMIT && !pull.some((c) => c.rarity === 'LR'));
-  show(pack, pull, huntComment(packs));
-});
+  do { pull = draw(pack); packs += 1; } while (untilLR && packs < PACK_LIMIT && !pull.some((c) => c.rarity === 'LR'));
+  try { await show(pack, pull, untilLR ? huntComment(packs) : comment(pull)); } finally { waiting = false; }
+}
+
+async function pick() {
+  const mine = ++turn, pack = chosen();
+  openButton.textContent = t('sim.open', { p: pack.name });
+  $('gold').parentElement.hidden = !pack.cost;
+  heard.textContent = '';
+  playing?.kill();
+  playing = null;
+  seal(pack);
+  count(pack);
+  const gsap = await gsapReady;
+  if (mine !== turn || !gsap) return;
+  stop(gsap);
+  gsap.set(foil, { clearProps: 'all' });
+  playing = null;
+  gsap.from(foil, { y: -40, rotation: -4, autoAlpha: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
+}
+
+openButton.addEventListener('click', () => open(false));
+foil.addEventListener('click', () => open(false));
+untilButton.addEventListener('click', () => open(true));
 document.querySelectorAll('[name="pack"]').forEach((r) => r.addEventListener('change', pick));
 pick();
 table.classList.add('is-ready');
