@@ -1,38 +1,19 @@
-// updates.html: topic buttons and search over the notes. Without this file every note is still on the page.
-const notes = [...document.querySelectorAll('.note')].map((el) => ({ el, topic: el.dataset.topic, text: `${el.textContent} ${el.dataset.more || ''}`.toLowerCase() }));
-const months = [...document.querySelectorAll('.month')];
-const chips = [...document.querySelectorAll('.chip')];
-const find = document.querySelector('[data-find]');
-const count = document.querySelector('[data-count]');
-const none = document.querySelector('[data-none]');
-let topic = '';
+// updates.html: which week is open. The address decides it (#week-2026-12-21) and umbral.css shows it, so the page works without this file.
+const cards = [...document.querySelectorAll('.week-cards a')];
+const latest = document.querySelector('.week--latest');
 
-function render() {
-  const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
-  let shown = 0;
-  for (const n of notes) {
-    const ok = (!topic || n.topic === topic) && words.every((w) => n.text.includes(w));
-    n.el.hidden = !ok;
-    if (ok) shown += 1;
+function mark() {
+  const open = document.querySelector(`.week[id="${CSS.escape(location.hash.slice(1))}"]`) ?? latest;
+  for (const c of cards) {
+    if (c.hash === `#${open.id}`) c.setAttribute('aria-current', 'true');
+    else c.removeAttribute('aria-current');
   }
-  for (const m of months) m.hidden = !m.querySelector('.note:not([hidden])');
-  count.textContent = String(shown);
-  none.hidden = shown > 0;
+  // «skip to the content» goes to the week that is open, not back to the latest
+  document.querySelector('.skip-link')?.setAttribute('href', `#${open.id}`);
+  return open;
 }
 
-function pick(chip) {
-  topic = chip.dataset.topic;
-  for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
-  render();
-}
-
-for (const chip of chips) chip.addEventListener('click', () => pick(chip));
-find.addEventListener('input', render);
-// a link to a note that a filter is hiding: show everything again
 window.addEventListener('hashchange', () => {
-  const target = document.getElementById(location.hash.slice(1));
-  if (!target?.hidden) return;
-  find.value = '';
-  pick(chips[0]);
-  target.scrollIntoView();
+  if (/^(#week-.*|#updates|)$/.test(location.hash)) mark().scrollIntoView({ block: 'start' });
 });
+mark();
