@@ -370,7 +370,7 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 /* ---------- v4: the summon pull in the hero (the product in the first screen) ---------- */
 .hero-pull { display: none; }
 @media (min-width: 1100px) {
-  .hero-pull { display: block; position: absolute; z-index: 2; right: max(var(--margin, 80px), calc((100vw - var(--max, 1280px)) / 2)); bottom: calc(var(--hpadb, 72px) + 96px); width: 380px; }
+  .hero-pull { display: block; position: absolute; z-index: 2; right: max(var(--margin, 80px), calc((100vw - var(--max, 1280px)) / 2)); bottom: var(--hpadb, 72px); width: 380px; }
   .hero-pull .dc { font-size: 14px; animation: pull-float 700ms var(--ease-out) 300ms both; }
 }
 .dc--float { backdrop-filter: blur(8px); background: rgb(49 51 56 / .94); border: 1px solid rgb(255 255 255 / .06); }
@@ -444,7 +444,6 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--surface
 h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
 
 /* ---------- v4: hero pull with five cards (SUMMON_SIZE) ---------- */
-@media (min-width: 1100px) { .hero-pull { width: 460px; } }
 .pull { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .pull__card:nth-child(1) .pull__in { animation-delay: 1000ms; }
 .pull__card:nth-child(2) .pull__in { animation-delay: 1200ms; }
@@ -920,3 +919,18 @@ h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
 .link::after { content: none; }
 .m-arrow { display: none; }
 #ren .mo-wh__text strong, #ren .mo-wh__text strong .mo-w.is-on { color: var(--ink); }
+
+/* the hero: Umbra and Ren sit under the header, the words keep to the dark left side */
+@media (min-width: 1024px) {
+  .hero--photo { background: #0b0114; }
+  .hero--photo > .hero__bg { top: var(--nav); height: calc(100% - var(--nav)); }
+  .hero--photo::after { content: ""; position: absolute; inset: var(--nav) auto 0 0; z-index: 0; width: 56%; background: linear-gradient(90deg, rgb(11 1 20 / .94) 40%, rgb(11 1 20 / .62) 66%, transparent); pointer-events: none; }
+  .hero--photo > .wrap { z-index: 1; }
+  .hero--photo .hero__text { width: 40%; }
+  .hero--photo h1 { font-size: clamp(40px, 4.4vw, 64px); max-width: 12ch; }
+  .hero--photo .hero__lead { max-width: 38ch; }
+  .hero--photo[data-calm="left"] .hero__facts { right: auto; width: 46%; }
+}
+/* a low window has no room for the row of facts under the buttons */
+@media (min-width: 1024px) and (max-height: 889px) { .hero--photo[data-calm="left"] .hero__facts { display: none; } }
+@media (max-height: 759px) { .hero-pull { display: none; } }
